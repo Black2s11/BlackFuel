@@ -2349,6 +2349,190 @@ body::before{
   .wheel-prize.p8{transform:rotate(337.5deg) translateY(-53px) rotate(-337.5deg)}
 }
 
+
+/* ===== فريق الدعم على تيليجرام ===== */
+.support-row{
+  border-color:rgba(36,161,222,.24)!important;
+  background:linear-gradient(135deg,rgba(36,161,222,.12),rgba(255,255,255,.025))!important;
+}
+.support-row .row-icon{
+  color:#5bc8ff!important;
+  background:rgba(36,161,222,.13)!important;
+  box-shadow:0 0 18px rgba(36,161,222,.12);
+}
+.support-row b{color:#eaf8ff}
+.support-row small{color:#8eb8cc!important}
+.support-row:active{transform:scale(.985)}
+
+/* ===== Platform ID verification gate ===== */
+.platform-id-box{
+  margin:14px 0;padding:14px;border-radius:17px;
+  background:rgba(183,255,56,.055);
+  border:1px solid rgba(183,255,56,.17)
+}
+.platform-id-box label{margin:0;color:#dce5dd;font-size:12px}
+.platform-id-box input{
+  direction:ltr;text-align:center;letter-spacing:2px;font-weight:900;
+  font-size:16px;margin-top:8px
+}
+.platform-id-status{
+  display:block;margin-top:8px;font-size:10px;color:#ff9aa5;line-height:1.5
+}
+.platform-id-status.valid{color:var(--green)}
+.withdraw-locked{
+  opacity:.52!important;filter:grayscale(.25);cursor:not-allowed!important
+}
+
+
+/* ===== صفحة توقعات كرة القدم المستقلة داخل التطبيق ===== */
+.app-screen{display:none}
+.app-screen.active{display:block;animation:screenIn .42s var(--ease-premium) both}
+#footballPage{padding-top:24px}
+.football-hero{
+  padding:20px;border-radius:26px;border:1px solid var(--line);
+  background:
+    radial-gradient(circle at 85% 15%,rgba(183,255,56,.18),transparent 32%),
+    linear-gradient(145deg,#132218,#08100a);
+  box-shadow:0 25px 65px rgba(0,0,0,.45);margin-bottom:14px
+}
+.football-hero h2{margin:0 0 6px;font-size:24px}
+.football-hero p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}
+.football-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.football-stat{
+  padding:11px 6px;text-align:center;border-radius:14px;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)
+}
+.football-stat b{display:block;color:var(--green);font-size:17px}
+.football-stat small{color:var(--muted);font-size:9px}
+.football-section{
+  padding:16px;border-radius:22px;background:rgba(9,17,11,.94);
+  border:1px solid rgba(255,255,255,.07);margin-bottom:13px
+}
+.football-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
+.football-title h3{margin:0;font-size:16px}
+.football-title small{color:var(--muted);font-size:9px}
+.football-leagues{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.football-leagues::-webkit-scrollbar{display:none}
+.football-league-btn{
+  flex:0 0 auto;border:1px solid rgba(255,255,255,.07);
+  background:rgba(255,255,255,.025);color:#aab5ac;
+  padding:9px 11px;border-radius:99px;font-size:9px
+}
+.football-league-btn.active{background:var(--green);color:#071006;border-color:var(--green);font-weight:900}
+.football-match{
+  margin-top:11px;padding:15px;border-radius:18px;background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.065)
+}
+.football-league-name{text-align:center;color:var(--green);font-size:10px;margin-bottom:12px}
+.football-teams{display:grid;grid-template-columns:1fr auto 1fr;gap:9px;align-items:center}
+.football-team{text-align:center}
+.football-team span{display:block;font-size:32px}
+.football-team b{display:block;font-size:11px;margin-top:5px}
+.football-vs{color:#748078;font-size:10px;font-weight:900}
+.football-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:13px}
+.football-choice{
+  border:1px solid rgba(255,255,255,.075);background:rgba(255,255,255,.025);
+  color:#fff;border-radius:14px;padding:10px 5px;font-size:9px;font-weight:800
+}
+.football-choice span{display:block;color:var(--green);font-size:8px;margin-top:4px}
+.football-choice.selected{border-color:var(--green);background:rgba(183,255,56,.1)}
+.football-summary{
+  display:flex;justify-content:space-between;gap:8px;margin-top:11px;padding:10px;
+  border-radius:13px;background:rgba(183,255,56,.045);border:1px solid var(--line);
+  color:#b3beb5;font-size:9px
+}
+.football-summary b{color:#fff}
+.football-save{
+  width:100%;margin-top:10px;border:0;border-radius:14px;padding:12px;
+  background:linear-gradient(135deg,#d5ff75,#aaff24);color:#071006;font-weight:900
+}
+.football-save:disabled{opacity:.45}
+.football-team-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.football-team-item{
+  display:flex;align-items:center;gap:8px;padding:10px;border-radius:13px;
+  background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.055)
+}
+.football-team-item span{font-size:21px}
+.football-team-item b{display:block;font-size:9px}
+.football-team-item small{display:block;color:var(--muted);font-size:8px}
+.football-history{display:grid;gap:7px}
+.football-history-item{
+  display:flex;justify-content:space-between;gap:8px;padding:10px;border-radius:13px;
+  background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.055)
+}
+.football-history-item b{font-size:9px}
+.football-history-item small{display:block;color:var(--muted);font-size:8px;margin-top:2px}
+.football-status{color:#ffd85a;font-size:8px;white-space:nowrap}
+.football-note{text-align:center;color:#879289;font-size:8px;line-height:1.6;padding:6px}
+.nav{grid-template-columns:repeat(5,1fr)}
+@media(max-width:390px){
+  .football-choices{grid-template-columns:1fr}
+  .football-team-list{grid-template-columns:1fr 1fr}
+  .nav span{font-size:8px}
+}
+
+
+/* ===== بوابة الانضمام إلى قناة تيليجرام ===== */
+.telegram-gate{
+  position:absolute;inset:0;z-index:40;
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:32px 16px 110px;
+  background:
+    radial-gradient(circle at 50% 8%,rgba(45,168,255,.16),transparent 28%),
+    rgba(0,0,0,.94);
+  backdrop-filter:blur(12px)
+}
+.telegram-gate.hidden{display:none!important}
+.telegram-gate-card{
+  width:min(100%,430px);margin-top:18px;padding:25px 20px;border-radius:28px;
+  text-align:center;position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 80% 10%,rgba(45,168,255,.16),transparent 35%),
+    linear-gradient(160deg,#10202a,#08100d);
+  border:1px solid rgba(45,168,255,.25);
+  box-shadow:0 30px 80px rgba(0,0,0,.62)
+}
+.telegram-gate-card::before{
+  content:"";position:absolute;inset:-100% -40%;pointer-events:none;
+  background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.1) 50%,transparent 58%);
+  animation:telegramGateShine 4.7s ease-in-out infinite
+}
+@keyframes telegramGateShine{
+  0%,62%{transform:translateX(-40%)}
+  100%{transform:translateX(40%)}
+}
+.telegram-logo{
+  width:86px;height:86px;margin:0 auto 16px;border-radius:50%;
+  display:grid;place-items:center;font-size:43px;
+  background:linear-gradient(135deg,#54c7ff,#1789df);
+  box-shadow:0 0 0 7px rgba(45,168,255,.08),0 18px 40px rgba(45,168,255,.25);
+  animation:telegramFloat 3s ease-in-out infinite
+}
+@keyframes telegramFloat{50%{transform:translateY(-5px) scale(1.03)}}
+.telegram-gate-card h3{margin:0 0 8px;font-size:23px}
+.telegram-gate-card p{margin:0;color:#9fb0b7;font-size:11px;line-height:1.8}
+.telegram-channel{
+  margin:15px 0;padding:12px;border-radius:15px;
+  background:rgba(45,168,255,.07);border:1px solid rgba(45,168,255,.17);
+  color:#6cc9ff;font-weight:900;direction:ltr
+}
+.telegram-join-btn,.telegram-done-btn{
+  width:100%;border-radius:15px;padding:14px;font-weight:900
+}
+.telegram-join-btn{
+  border:0;background:linear-gradient(135deg,#58c8ff,#2298e7);color:white;
+  box-shadow:0 12px 30px rgba(34,152,231,.2)
+}
+.telegram-done-btn{
+  margin-top:9px;border:1px solid rgba(183,255,56,.18);
+  background:rgba(183,255,56,.07);color:var(--green)
+}
+.telegram-help{
+  margin-top:11px!important;color:#73868f!important;font-size:9px!important
+}
+#footballPage{position:relative}
+#footballPage.telegram-locked > :not(.telegram-gate){filter:blur(5px);pointer-events:none;user-select:none}
+
 </style>
 </head>
 <body>
@@ -2389,7 +2573,7 @@ body::before{
   <button class="start" onclick="openRegister()">ابدأ واستلم 100 USDT تجريبي</button>
 </div>
 
-<div class="page hidden" id="dashboard">
+<div class="page hidden app-screen active" id="dashboard">
   <div class="top">
     <div class="user">
       <small>مرحباً بك 👋</small>
@@ -2403,9 +2587,9 @@ body::before{
       <span>المحفظة التجريبية</span>
       <button onclick="toggleBalance()">◉</button>
     </div>
-    <div class="balance" id="balanceText">$100.00</div>
+    <div class="balance" id="balanceText">$7,458.00</div>
     <div class="sub">
-      <span>≈ <b id="iqd">131,000</b> د.ع</span>
+      <span>≈ <b id="iqd">11,336,160</b> د.ع</span>
       <span id="profit" class="pos">+0.00%</span>
     </div>
     <div class="actions">
@@ -2632,11 +2816,95 @@ body::before{
   </div>
 </div>
 
+
+<div class="page hidden app-screen telegram-locked" id="footballPage">
+
+  <div id="telegramGate" class="telegram-gate">
+    <div class="telegram-gate-card">
+      <div class="telegram-logo">✈️</div>
+      <h3>انضم لقناة التوقعات</h3>
+      <p>حتى تدخل واجهة توقعات المباريات، انضم أولًا إلى قناة تيليجرام الخاصة بنا.</p>
+      <div class="telegram-channel">@g7czc</div>
+      <button class="telegram-join-btn" onclick="openTelegramChannel()">الانضمام إلى القناة</button>
+      <button class="telegram-done-btn" onclick="confirmTelegramJoin()">انضممت، افتح التوقعات</button>
+      <p class="telegram-help">ملاحظة: التحقق هنا يدوي داخل الواجهة، وليس تحققًا مباشرًا من تيليجرام.</p>
+    </div>
+  </div>
+
+  <div class="football-hero">
+    <h2>⚽ توقعات كرة القدم</h2>
+    <p>اختر مباراة وتوقع النتيجة. جميع النسب والنقاط تجريبية للترفيه فقط.</p>
+    <div class="football-stats">
+      <div class="football-stat"><b id="footballPredCount">0</b><small>توقع محفوظ</small></div>
+      <div class="football-stat"><b>12</b><small>فريق مشهور</small></div>
+      <div class="football-stat"><b>8</b><small>مباراة تجريبية</small></div>
+    </div>
+  </div>
+
+  <div class="football-section">
+    <div class="football-title"><h3>🏆 البطولات</h3><small>اختر البطولة</small></div>
+    <div id="footballLeagueFilters" class="football-leagues"></div>
+  </div>
+
+  <div class="football-section">
+    <div class="football-title"><h3>📅 المباراة</h3><small>اختر من القائمة</small></div>
+    <select id="footballMatchSelect" onchange="renderFootballMatch()"></select>
+
+    <div class="football-match">
+      <div id="footballLeagueName" class="football-league-name"></div>
+      <div class="football-teams">
+        <div class="football-team"><span id="footballFlag1"></span><b id="footballName1"></b></div>
+        <div class="football-vs">VS</div>
+        <div class="football-team"><span id="footballFlag2"></span><b id="footballName2"></b></div>
+      </div>
+
+      <div class="football-choices">
+        <button id="footballTeam1Btn" class="football-choice" onclick="chooseFootball('team1')">فوز الفريق الأول<span id="footballRate1"></span></button>
+        <button id="footballDrawBtn" class="football-choice" onclick="chooseFootball('draw')">تعادل<span id="footballRateDraw"></span></button>
+        <button id="footballTeam2Btn" class="football-choice" onclick="chooseFootball('team2')">فوز الفريق الثاني<span id="footballRate2"></span></button>
+      </div>
+
+      <div class="football-summary">
+        <span>اختيارك: <b id="footballChosenText">لم يتم الاختيار</b></span>
+        <span>النقاط: <b id="footballPointsText">0</b></span>
+      </div>
+
+      <button id="footballSaveBtn" class="football-save" onclick="saveFootballPrediction()" disabled>حفظ التوقع التجريبي</button>
+    </div>
+  </div>
+
+  <div class="football-section">
+    <div class="football-title"><h3>🌍 الفرق المشهورة</h3><small>الأسماء والأعلام</small></div>
+    <div id="footballTeamList" class="football-team-list"></div>
+  </div>
+
+  <div class="football-section">
+    <div class="football-title"><h3>🕘 آخر التوقعات</h3><small>داخل المتصفح</small></div>
+    <div id="footballHistory" class="football-history"></div>
+  </div>
+
+  <div class="football-note">
+    لا توجد مراهنات أو أرباح مالية حقيقية. هذه الصفحة ترفيهية بالنقاط الوهمية فقط.
+  </div>
+</div>
+
+
 <div class="nav hidden" id="nav">
-  <button class="active"><span class="nav-icon"><svg class="ui-svg" viewBox="0 0 24 24" fill="none"><path d="m3 11 9-8 9 8"/><path d="M5 10v11h14V10"/><path d="M9 21v-6h6v6"/></svg></span><span>الرئيسية</span></button>
-  <button onclick="openFuel()"><span class="nav-icon"><svg class="ui-svg" viewBox="0 0 24 24" fill="none"><path d="M5 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h15"/><path d="M8 7h5v4H8z"/><path d="M16 7h2l3 3v7a2 2 0 0 1-4 0v-4"/></svg></span><span>الوقود</span></button>
-  <button onclick="openWithdraw()"><span class="nav-icon"><svg class="ui-svg" viewBox="0 0 24 24" fill="none"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg></span><span>السحب</span></button>
-  <button onclick="openAccount()"><span class="nav-icon"><svg class="ui-svg" viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span><span>الحساب</span></button>
+  <button class="active" data-app-tab="home" onclick="showHomePage(this)">
+    <span class="nav-icon">⌂</span><span>الرئيسية</span>
+  </button>
+  <button onclick="openFuel()">
+    <span class="nav-icon">⛽</span><span>الوقود</span>
+  </button>
+  <button onclick="openWithdraw()">
+    <span class="nav-icon">⇧</span><span>السحب</span>
+  </button>
+  <button data-app-tab="football" onclick="showFootballPage(this)">
+    <span class="nav-icon">⚽</span><span>التوقعات</span>
+  </button>
+  <button onclick="openAccount()">
+    <span class="nav-icon">◉</span><span>الحساب</span>
+  </button>
 </div>
 
 <div class="modal" id="registerModal">
@@ -2802,6 +3070,12 @@ body::before{
         <span class="arrow">‹</span>
       </button>
 
+      <button class="account-row support-row" onclick="openSupport()">
+        <span class="row-icon icon-shell"><svg class="ui-svg" viewBox="0 0 24 24" fill="none"><path d="M21 4 3 11l7 2 2 7 9-16Z"/><path d="m10 13 4-4"/></svg></span>
+        <span><b>فريق الدعم</b><small>تواصل عبر تيليجرام @B62J_BOT</small></span>
+        <span class="arrow">‹</span>
+      </button>
+
       <button class="account-row" onclick="showToast('تم فتح مركز المساعدة التجريبي')">
         <span class="row-icon icon-shell"><svg class="ui-svg" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.5 2.5 0 1 1 3.3 2.4c-.8.4-1.1.9-1.1 1.6"/><path d="M12 17h.01"/></svg></span>
         <span><b>مركز المساعدة</b><small>الأسئلة الشائعة والدعم</small></span>
@@ -2913,11 +3187,20 @@ body::before{
       </select>
     </label>
 
+    <div class="platform-id-box">
+      <label>آيدي حسابك في المنصة — من 9 إلى 14 رقم
+        <input id="fuelPlatformId" type="text" inputmode="numeric" maxlength="14"
+               pattern="[0-9]{9,14}" placeholder="مثال: 12345678901"
+               oninput="handlePlatformIdInput(this,'fuelPlatformStatus','fuelRedeemBtn')">
+      </label>
+      <small id="fuelPlatformStatus" class="platform-id-status">أدخل آيدي المنصة حتى يتفعّل سحب الوقود.</small>
+    </div>
+
     <div class="withdraw-note">
       لا يوجد حجز أو وقود حقيقي في هذه النسخة. الأرقام والنقاط المعروضة تجريبية فقط.
     </div>
 
-    <button class="start" onclick="redeemFuel()">تأكيد استخدام الوقود الوهمي</button>
+    <button id="fuelRedeemBtn" class="start withdraw-locked" onclick="redeemFuel()" disabled>تأكيد استخدام الوقود الوهمي</button>
   </div>
 </div>
 
@@ -2979,11 +3262,20 @@ body::before{
       </label>
     </div>
 
+    <div class="platform-id-box">
+      <label>آيدي حسابك في المنصة — من 9 إلى 14 رقم
+        <input id="withdrawPlatformId" type="text" inputmode="numeric" maxlength="14"
+               pattern="[0-9]{9,14}" placeholder="مثال: 12345678901"
+               oninput="handlePlatformIdInput(this,'withdrawPlatformStatus','withdrawConfirmBtn')">
+      </label>
+      <small id="withdrawPlatformStatus" class="platform-id-status">أدخل آيدي المنصة حتى يتفعّل سحب الأرباح.</small>
+    </div>
+
     <div class="withdraw-note">
       تنبيه: هذا نموذج عرض فقط. لا تدخل بيانات بطاقة حقيقية أو رمز سري أو رمز تحقق.
     </div>
 
-    <button class="start" onclick="confirmWithdraw()">تأكيد السحب الوهمي</button>
+    <button id="withdrawConfirmBtn" class="start withdraw-locked" onclick="confirmWithdraw()" disabled>تأكيد السحب الوهمي</button>
   </div>
 </div>
 
@@ -3136,6 +3428,15 @@ function restoreNearestStation(){
   }catch(e){}
 }
 
+
+
+function openSupport(){
+  const supportUrl='https://t.me/B62J_BOT';
+  const opened=window.open(supportUrl,'_blank','noopener,noreferrer');
+  if(!opened){
+    window.location.href=supportUrl;
+  }
+}
 
 document.addEventListener('click',e=>{
   const target=e.target.closest('button');
@@ -3532,6 +3833,68 @@ function demoLogout(){
   showToast('تم تسجيل الخروج من الحساب التجريبي');
 }
 
+
+function sanitizePlatformId(value){
+  return String(value||'').replace(/\D/g,'').slice(0,14);
+}
+
+function isValidPlatformId(value){
+  return /^\d{9,14}$/.test(String(value||''));
+}
+
+function handlePlatformIdInput(input,statusId,buttonId){
+  input.value=sanitizePlatformId(input.value);
+  const valid=isValidPlatformId(input.value);
+  const status=document.getElementById(statusId);
+  const button=document.getElementById(buttonId);
+
+  if(status){
+    status.textContent=valid
+      ? 'تم التحقق من صيغة الآيدي — السحب متاح الآن.'
+      : 'الآيدي يجب أن يتكوّن من من 9 إلى 14 رقم.';
+    status.classList.toggle('valid',valid);
+  }
+  if(button){
+    button.disabled=!valid;
+    button.classList.toggle('withdraw-locked',!valid);
+  }
+  if(valid){
+    localStorage.setItem('dt_platform_id',input.value);
+    syncPlatformIdFields(input.value);
+  }
+}
+
+function syncPlatformIdFields(value){
+  ['fuelPlatformId','withdrawPlatformId'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el && el.value!==value) el.value=value;
+  });
+  const valid=isValidPlatformId(value);
+  [
+    ['fuelPlatformStatus','fuelRedeemBtn'],
+    ['withdrawPlatformStatus','withdrawConfirmBtn']
+  ].forEach(([statusId,buttonId])=>{
+    const status=document.getElementById(statusId);
+    const button=document.getElementById(buttonId);
+    if(status){
+      status.textContent=valid
+        ? 'تم التحقق من صيغة الآيدي — السحب متاح الآن.'
+        : 'الآيدي يجب أن يتكوّن من من 9 إلى 14 رقم.';
+      status.classList.toggle('valid',valid);
+    }
+    if(button){
+      button.disabled=!valid;
+      button.classList.toggle('withdraw-locked',!valid);
+    }
+  });
+}
+
+function loadSavedPlatformId(){
+  const saved=sanitizePlatformId(localStorage.getItem('dt_platform_id')||'');
+  if(saved) syncPlatformIdFields(saved);
+}
+
+
 function renderFuel(){
   const maxFuel=1000;
   const percent=Math.max(0,Math.min(100,(state.fuel/maxFuel)*100));
@@ -3554,6 +3917,12 @@ function openFuel(){
 }
 
 function redeemFuel(){
+  const platformId=sanitizePlatformId(document.getElementById('fuelPlatformId')?.value);
+  if(!isValidPlatformId(platformId)){
+    showToast('آيدي المنصة يجب أن يكون من 9 إلى 14 رقم');
+    return;
+  }
+
   const amount=Math.max(50, Number(document.getElementById('fuelAmount').value)||50);
   const station=document.getElementById('fuelStationSelect').value;
 
@@ -3667,6 +4036,12 @@ function selectMethod(btn){
 }
 
 function confirmWithdraw(){
+  const platformId=sanitizePlatformId(document.getElementById('withdrawPlatformId')?.value);
+  if(!isValidPlatformId(platformId)){
+    showToast('آيدي المنصة يجب أن يكون من 9 إلى 14 رقم');
+    return;
+  }
+
   const amount=Math.max(1,Number(document.getElementById('withdrawAmount').value)||0);
   const account=document.getElementById('withdrawAccount').value.trim();
 
@@ -3787,6 +4162,184 @@ initDailyButton();
 updateWheelDailyState();
 restoreNearestStation();
 if(state.name)showDashboard();
+
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',loadSavedPlatformId);
+}else{
+  loadSavedPlatformId();
+}
+
+
+const footballMatches=[
+ {league:'الدوري الإسباني',t1:'ريال مدريد',f1:'🇪🇸',t2:'برشلونة',f2:'🇪🇸',r1:75,rd:140,r2:95},
+ {league:'الدوري الإنجليزي',t1:'مانشستر سيتي',f1:'🏴',t2:'ليفربول',f2:'🏴',r1:70,rd:135,r2:100},
+ {league:'دوري أبطال أوروبا',t1:'بايرن ميونخ',f1:'🇩🇪',t2:'باريس سان جيرمان',f2:'🇫🇷',r1:80,rd:145,r2:90},
+ {league:'الدوري الإيطالي',t1:'إنتر ميلان',f1:'🇮🇹',t2:'إيه سي ميلان',f2:'🇮🇹',r1:82,rd:130,r2:92},
+ {league:'الدوري الإنجليزي',t1:'آرسنال',f1:'🏴',t2:'تشيلسي',f2:'🏴',r1:68,rd:138,r2:110},
+ {league:'الدوري الإيطالي',t1:'يوفنتوس',f1:'🇮🇹',t2:'نابولي',f2:'🇮🇹',r1:78,rd:132,r2:98},
+ {league:'الدوري الألماني',t1:'بوروسيا دورتموند',f1:'🇩🇪',t2:'لايبزيغ',f2:'🇩🇪',r1:85,rd:128,r2:88},
+ {league:'الدوري الإسباني',t1:'أتلتيكو مدريد',f1:'🇪🇸',t2:'إشبيلية',f2:'🇪🇸',r1:72,rd:142,r2:115}
+];
+const footballTeams=[
+ ['🇪🇸','ريال مدريد','إسبانيا'],['🇪🇸','برشلونة','إسبانيا'],
+ ['🏴','مانشستر سيتي','إنجلترا'],['🏴','ليفربول','إنجلترا'],
+ ['🏴','آرسنال','إنجلترا'],['🏴','تشيلسي','إنجلترا'],
+ ['🇩🇪','بايرن ميونخ','ألمانيا'],['🇩🇪','دورتموند','ألمانيا'],
+ ['🇫🇷','باريس سان جيرمان','فرنسا'],['🇮🇹','إنتر ميلان','إيطاليا'],
+ ['🇮🇹','إيه سي ميلان','إيطاليا'],['🇮🇹','يوفنتوس','إيطاليا']
+];
+let footballLeague='الكل';
+let filteredFootballMatches=[...footballMatches];
+let selectedFootballChoice=null;
+
+function setActiveBottomTab(button){
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.remove('active'));
+  if(button)button.classList.add('active');
+}
+function showHomePage(button){
+  closeModal();
+  document.getElementById('footballPage')?.classList.add('hidden');
+  document.getElementById('footballPage')?.classList.remove('active');
+  document.getElementById('dashboard')?.classList.remove('hidden');
+  document.getElementById('dashboard')?.classList.add('active');
+  setActiveBottomTab(button || document.querySelector('[data-app-tab="home"]'));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showFootballPage(button){
+  closeModal();
+  document.getElementById('dashboard')?.classList.add('hidden');
+  document.getElementById('dashboard')?.classList.remove('active');
+  document.getElementById('footballPage')?.classList.remove('hidden');
+  document.getElementById('footballPage')?.classList.add('active');
+  setActiveBottomTab(button || document.querySelector('[data-app-tab="football"]'));
+  initFootballPage();
+  lockTelegramGateIfNeeded();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function initFootballPage(){
+  renderFootballLeagues();
+  renderFootballTeams();
+  refreshFootballMatches();
+  renderFootballHistory();
+}
+function renderFootballLeagues(){
+  const leagues=['الكل',...new Set(footballMatches.map(m=>m.league))];
+  const el=document.getElementById('footballLeagueFilters');
+  if(!el)return;
+  el.innerHTML=leagues.map(l=>`<button class="football-league-btn ${l===footballLeague?'active':''}" onclick="filterFootballLeague('${l}')">${l}</button>`).join('');
+}
+function filterFootballLeague(league){
+  footballLeague=league;
+  renderFootballLeagues();
+  refreshFootballMatches();
+}
+function refreshFootballMatches(){
+  filteredFootballMatches=footballLeague==='الكل'?[...footballMatches]:footballMatches.filter(m=>m.league===footballLeague);
+  const select=document.getElementById('footballMatchSelect');
+  if(!select)return;
+  select.innerHTML=filteredFootballMatches.map((m,i)=>`<option value="${i}">${m.f1} ${m.t1} × ${m.f2} ${m.t2}</option>`).join('');
+  renderFootballMatch();
+}
+function renderFootballMatch(){
+  const m=filteredFootballMatches[Number(document.getElementById('footballMatchSelect')?.value||0)];
+  if(!m)return;
+  selectedFootballChoice=null;
+  document.getElementById('footballLeagueName').textContent=m.league;
+  document.getElementById('footballFlag1').textContent=m.f1;
+  document.getElementById('footballName1').textContent=m.t1;
+  document.getElementById('footballFlag2').textContent=m.f2;
+  document.getElementById('footballName2').textContent=m.t2;
+  document.getElementById('footballRate1').textContent='+'+m.r1+'% نقاط';
+  document.getElementById('footballRateDraw').textContent='+'+m.rd+'% نقاط';
+  document.getElementById('footballRate2').textContent='+'+m.r2+'% نقاط';
+  ['footballTeam1Btn','footballDrawBtn','footballTeam2Btn'].forEach(id=>document.getElementById(id)?.classList.remove('selected'));
+  document.getElementById('footballChosenText').textContent='لم يتم الاختيار';
+  document.getElementById('footballPointsText').textContent='0';
+  document.getElementById('footballSaveBtn').disabled=true;
+}
+function chooseFootball(type){
+  const m=filteredFootballMatches[Number(document.getElementById('footballMatchSelect')?.value||0)];
+  if(!m)return;
+  selectedFootballChoice=type;
+  const map={
+    team1:{id:'footballTeam1Btn',label:'فوز '+m.t1,points:m.r1},
+    draw:{id:'footballDrawBtn',label:'تعادل',points:m.rd},
+    team2:{id:'footballTeam2Btn',label:'فوز '+m.t2,points:m.r2}
+  };
+  ['footballTeam1Btn','footballDrawBtn','footballTeam2Btn'].forEach(id=>document.getElementById(id)?.classList.toggle('selected',id===map[type].id));
+  document.getElementById('footballChosenText').textContent=map[type].label;
+  document.getElementById('footballPointsText').textContent=map[type].points+' نقطة';
+  document.getElementById('footballSaveBtn').disabled=false;
+}
+function saveFootballPrediction(){
+  if(!selectedFootballChoice)return;
+  const m=filteredFootballMatches[Number(document.getElementById('footballMatchSelect')?.value||0)];
+  const choice=selectedFootballChoice==='draw'?'تعادل':selectedFootballChoice==='team1'?'فوز '+m.t1:'فوز '+m.t2;
+  const list=JSON.parse(localStorage.getItem('black_football_predictions')||'[]');
+  list.unshift({match:m.t1+' × '+m.t2,choice,date:new Date().toLocaleString('ar-IQ')});
+  localStorage.setItem('black_football_predictions',JSON.stringify(list.slice(0,20)));
+  renderFootballHistory();
+  showToast('تم حفظ التوقع التجريبي');
+}
+function renderFootballTeams(){
+  const el=document.getElementById('footballTeamList');
+  if(!el)return;
+  el.innerHTML=footballTeams.map(t=>`<div class="football-team-item"><span>${t[0]}</span><div><b>${t[1]}</b><small>${t[2]}</small></div></div>`).join('');
+}
+function renderFootballHistory(){
+  const list=JSON.parse(localStorage.getItem('black_football_predictions')||'[]');
+  const count=document.getElementById('footballPredCount');
+  if(count)count.textContent=list.length;
+  const el=document.getElementById('footballHistory');
+  if(!el)return;
+  el.innerHTML=list.length?list.map(x=>`<div class="football-history-item"><div><b>${x.match}</b><small>${x.choice} • ${x.date}</small></div><span class="football-status">قيد الانتظار</span></div>`).join(''):'<div class="football-note">لا توجد توقعات محفوظة بعد.</div>';
+}
+
+
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',initFootballPage);
+}else{
+  initFootballPage();
+}
+
+
+const TELEGRAM_CHANNEL_URL='https://t.me/g7czc';
+
+function openTelegramChannel(){
+  window.open(TELEGRAM_CHANNEL_URL,'_blank','noopener');
+  localStorage.setItem('black_telegram_join_clicked','1');
+  showToast('بعد الانضمام ارجع واضغط: انضممت');
+}
+
+function confirmTelegramJoin(){
+  const clicked=localStorage.getItem('black_telegram_join_clicked')==='1';
+  if(!clicked){
+    showToast('اضغط الانضمام إلى القناة أولًا');
+    return;
+  }
+  localStorage.setItem('black_telegram_gate_unlocked','1');
+  unlockTelegramGate();
+  showToast('تم فتح واجهة التوقعات');
+}
+
+function unlockTelegramGate(){
+  document.getElementById('telegramGate')?.classList.add('hidden');
+  document.getElementById('footballPage')?.classList.remove('telegram-locked');
+}
+
+function lockTelegramGateIfNeeded(){
+  const unlocked=localStorage.getItem('black_telegram_gate_unlocked')==='1';
+  const gate=document.getElementById('telegramGate');
+  const page=document.getElementById('footballPage');
+  if(unlocked){
+    gate?.classList.add('hidden');
+    page?.classList.remove('telegram-locked');
+  }else{
+    gate?.classList.remove('hidden');
+    page?.classList.add('telegram-locked');
+  }
+}
+
 </script>
 </body>
 </html>
