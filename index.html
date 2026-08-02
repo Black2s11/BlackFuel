@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Demo Trade</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+
+:root{
+  --bg:#020402;
+  --panel:#0b160d;
+  --panel2:#101d12;
+  --green:#b7ff38;
+  --text:#fff;
+  --muted:#7f8b81;
+  --line:rgba(183,255,56,.17);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:'Tajawal',sans-serif;
+  background:
+    radial-gradient(circle at 50% 15%,rgba(75,135,68,.13),transparent 30%),
+    #000;
+  color:#fff;
+  overflow-x:hidden;
+}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+.page{
+  width:min(100%,520px);
+  min-height:100vh;
+  margin:auto;
+  padding:24px 18px 100px;
+  position:relative;
+}
+.logo{
+  text-align:center;
+  font-size:31px;
+  font-weight:900;
+  letter-spacing:7px;
+  margin:0 0 75px;
+  color:#e8eee9;
+}
+.logo span{color:var(--green)}
+.symbol{
+  position:fixed;
+  color:#cbd3cd;
+  opacity:.22;
+  font-size:46px;
+  font-weight:900;
+  pointer-events:none;
+  animation:float 5s ease-in-out infinite;
+}
+.symbol.g{color:var(--green);opacity:.9}
+.s1{top:25%;left:7%}.s2{top:31%;left:47%}.s3{top:46%;right:8%}
+.s4{top:62%;right:13%}.s5{top:81%;left:12%}.s6{top:27%;right:29%}
+.s7{top:58%;left:47%}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+.step{
+  width:100%;
+  min-height:118px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:28px;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(87,151,75,.13),transparent 58%),
+    linear-gradient(180deg,rgba(18,31,20,.94),rgba(8,15,9,.94));
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:25px;
+  color:#fff;
+  box-shadow:0 20px 50px rgba(0,0,0,.45);
+  margin-bottom:58px;
+  font-size:30px;
+  font-weight:500;
+}
+.step .ico{
+  width:48px;
+  text-align:center;
+  color:var(--green);
+  font-size:37px;
+  line-height:1;
+}
+.reward{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:25px;
+  margin-top:24px;
+  direction:ltr;
+}
+.amount{
+  font-size:66px;
+  line-height:1;
+  font-weight:900;
+  letter-spacing:-3px;
+}
+.until{
+  color:var(--green);
+  font-size:37px;
+  font-weight:500;
+  direction:rtl;
+}
+.eq{
+  color:var(--green);
+  font-size:56px;
+  font-weight:900;
+}
+.disclaimer{
+  text-align:center;
+  margin-top:25px;
+  color:#7d897f;
+  font-size:13px;
+}
+.start{
+  width:100%;
+  margin-top:28px;
+  border:0;
+  border-radius:20px;
+  padding:18px;
+  background:linear-gradient(135deg,#d5ff75,#aaff24);
+  color:#071006;
+  font-size:20px;
+  font-weight:900;
+  box-shadow:0 12px 35px rgba(182,255,56,.18);
+}
+
+/* dashboard */
+.hidden{display:none!important}
+.top{
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:24px
+}
+.user small{color:var(--muted)}
+.user h2{margin:3px 0 0;font-size:25px}
+.avatar{
+  width:48px;height:48px;border-radius:16px;
+  display:grid;place-items:center;background:var(--green);color:#061006;font-weight:900
+}
+.wallet{
+  border:1px solid var(--line);
+  background:
+    radial-gradient(circle at 85% 15%,rgba(183,255,56,.18),transparent 35%),
+    linear-gradient(140deg,#122015,#071008);
+  border-radius:30px;padding:24px;box-shadow:0 25px 60px rgba(0,0,0,.5)
+}
+.wallet-head{display:flex;justify-content:space-between;color:#c6d0c7}
+.wallet-head button{border:0;background:none;color:#fff;font-size:20px}
+.balance{font-size:44px;font-weight:900;margin:14px 0 2px}
+.sub{display:flex;justify-content:space-between;color:var(--muted)}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.actions button{
+  border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);
+  color:#fff;border-radius:16px;padding:13px 5px;font-size:21px
+}
+.actions span{display:block;font-size:11px;color:var(--muted);margin-top:5px}
+.section{margin-top:28px}
+.title{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.title h3{margin:0}.title button{border:0;background:none;color:var(--green)}
+.market{display:grid;gap:10px}
+.asset{
+  display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;
+  padding:15px;border-radius:18px;background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.07)
+}
+.coin{
+  width:44px;height:44px;border-radius:14px;background:rgba(183,255,56,.1);
+  display:grid;place-items:center;color:var(--green);font-weight:900
+}
+.asset b{display:block}.asset small{color:var(--muted)}
+.price{text-align:left}.price span{display:block;color:var(--green);font-size:12px}
+.tradebox{
+  padding:18px;border-radius:22px;border:1px solid rgba(255,255,255,.08);
+  background:var(--panel)
+}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:14px}
+input,select{
+  width:100%;margin-top:8px;padding:14px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.09);background:#071009;color:white;outline:none
+}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns button{border-radius:15px;padding:14px;font-weight:900}
+.buy{border:0;background:var(--green);color:#061006}
+.sell{border:1px solid rgba(255,95,115,.25);background:rgba(255,95,115,.12);color:#ff8391}
+.history{display:grid;gap:9px}
+.item{
+  display:flex;justify-content:space-between;padding:14px;border-radius:16px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)
+}
+.item small{display:block;color:var(--muted)}
+.pos{color:var(--green)}.neg{color:#ff8391}
+.nav{
+  position:fixed;bottom:12px;left:50%;transform:translateX(-50%);
+  width:min(calc(100% - 24px),500px);
+  background:rgba(8,15,10,.9);backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:24px;padding:9px;
+  display:grid;grid-template-columns:repeat(4,1fr);z-index:30
+}
+.nav button{border:0;background:none;color:#7c8a7f;font-size:19px}
+.nav span{display:block;font-size:10px;margin-top:4px}
+.nav .active{color:var(--green)}
+.modal{
+  display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.75);
+  align-items:flex-end;justify-content:center;padding:18px
+}
+.modal.show{display:flex}
+.card{
+  width:min(100%,500px);background:linear-gradient(180deg,#132117,#081009);
+  border:1px solid var(--line);border-radius:28px;padding:26px;position:relative
+}
+.close{position:absolute;left:18px;top:13px;border:0;background:none;color:#aaa;font-size:30px}
+.card h3{font-size:25px;margin:8px 0}
+.card p{color:var(--muted);line-height:1.7}
+.toast{
+  position:fixed;bottom:100px;left:50%;transform:translate(-50%,20px);
+  background:#e7ffb1;color:#071007;padding:12px 17px;border-radius:13px;
+  font-weight:800;opacity:0;transition:.25s;z-index:100;white-space:nowrap
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+
+
+
+.invite-hero{
+  border-radius:26px;padding:20px;
+  background:
+    radial-gradient(circle at 85% 15%,rgba(183,255,56,.2),transparent 32%),
+    linear-gradient(145deg,#15251a,#0a110c);
+  border:1px solid var(--line);margin-bottom:16px
+}
+.invite-hero h3{margin:0 0 7px;font-size:24px}
+.invite-hero p{margin:0;color:var(--muted);line-height:1.7}
+.invite-summary{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0
+}
+.invite-summary div{
+  padding:13px 7px;text-align:center;border-radius:16px;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)
+}
+.invite-summary b{display:block;font-size:20px;color:var(--green)}
+.invite-summary small{color:var(--muted);font-size:10px}
+.referral-box{
+  padding:14px;border-radius:17px;background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.07);margin-bottom:14px
+}
+.referral-box label{margin:0 0 8px;display:block}
+.referral-link-row{display:grid;grid-template-columns:1fr auto;gap:8px}
+.referral-link-row input{margin:0}
+.referral-link-row button{
+  border:0;border-radius:14px;padding:0 15px;background:var(--green);
+  color:#071007;font-weight:900
+}
+.reward-progress{
+  padding:15px;border-radius:18px;background:rgba(183,255,56,.05);
+  border:1px solid var(--line);margin-bottom:14px
+}
+.reward-progress-head{display:flex;justify-content:space-between;margin-bottom:9px}
+.reward-progress-head span{color:var(--muted);font-size:12px}
+.progress-track{
+  height:10px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden
+}
+.progress-fill{
+  height:100%;width:40%;border-radius:99px;
+  background:linear-gradient(90deg,#99ff22,#ddff74)
+}
+.reward-tiers{display:grid;gap:9px;margin-top:12px}
+.reward-tier{
+  display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;
+  padding:12px;border-radius:15px;background:rgba(255,255,255,.025);
+  border:1px solid rgba(255,255,255,.055)
+}
+.reward-tier .tier-icon{
+  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+  background:rgba(183,255,56,.08);color:var(--green);font-size:20px
+}
+.reward-tier b{display:block}
+.reward-tier small{color:var(--muted)}
+.reward-tier em{
+  font-style:normal;padding:6px 9px;border-radius:99px;
+  background:rgba(255,255,255,.05);color:#b7c3b9;font-size:10px
+}
+.reward-tier.done em{background:rgba(183,255,56,.12);color:var(--green)}
+.invite-list{display:grid;gap:9px}
+.invite-person{
+  display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;
+  padding:13px;border-radius:16px;background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.06)
+}
+.invite-person .person-avatar{
+  width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+  background:rgba(183,255,56,.09);color:var(--green);font-weight:900
+}
+.invite-person b{display:block}
+.invite-person small{color:var(--muted)}
+.person-reward{text-align:left}
+.person-reward strong{display:block;color:var(--green);font-size:13px}
+.person-reward span{color:#ffd35b;font-size:11px}
+.invite-actions{
+  display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px
+}
+.invite-actions button{
+  padding:14px;border-radius:15px;font-weight:900
+}
+.claim-btn{border:0;background:var(--green);color:#071007}
+.share-btn{border:1px solid var(--line);background:rgba(183,255,56,.06);color:var(--green)}
+.demo-warning{
+  margin-top:12px;padding:12px 13px;border-radius:14px;
+  background:rgba(255,193,7,.06);border:1px solid rgba(255,193,7,.14);
+  color:#b7ad8c;font-size:11px;line-height:1.7
+}
+
+.account-cover{
+  height:105px;border-radius:25px 25px 18px 18px;
+  background:
+    radial-gradient(circle at 80% 25%,rgba(183,255,56,.22),transparent 30%),
+    linear-gradient(135deg,#15271a,#0b120d);
+  border:1px solid var(--line);position:relative;margin-bottom:48px
+}
+.account-avatar{
+  position:absolute;right:22px;bottom:-36px;width:76px;height:76px;border-radius:24px;
+  display:grid;place-items:center;background:linear-gradient(135deg,#dbff79,#aaff25);
+  color:#071007;font-size:25px;font-weight:900;border:5px solid #0a110c
+}
+.account-status{
+  position:absolute;left:15px;bottom:15px;padding:7px 10px;border-radius:99px;
+  background:rgba(183,255,56,.1);border:1px solid var(--line);
+  color:var(--green);font-size:11px;font-weight:800
+}
+.account-head{display:flex;justify-content:space-between;align-items:start;margin-bottom:18px}
+.account-head h3{margin:0 0 4px;font-size:23px}
+.account-head small{color:var(--muted)}
+.edit-profile{
+  border:1px solid var(--line);background:rgba(183,255,56,.06);
+  color:var(--green);border-radius:13px;padding:9px 12px;font-weight:800
+}
+.account-id{
+  padding:12px 14px;border-radius:15px;background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;
+  color:#c9d2ca;margin-bottom:14px;font-size:13px
+}
+.account-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:18px
+}
+.account-stat{
+  padding:14px 8px;border-radius:17px;text-align:center;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)
+}
+.account-stat b{display:block;font-size:19px}
+.account-stat small{color:var(--muted);font-size:10px}
+.verify-card{
+  padding:15px;border-radius:18px;border:1px solid rgba(255,193,7,.16);
+  background:rgba(255,193,7,.055);display:flex;gap:12px;align-items:center;margin-bottom:16px
+}
+.verify-icon{
+  width:43px;height:43px;border-radius:14px;background:rgba(255,193,7,.13);
+  display:grid;place-items:center;color:#ffd85a;font-size:21px
+}
+.verify-card b{display:block}.verify-card small{color:#b1a782}
+.verify-card button{
+  margin-right:auto;border:0;border-radius:12px;padding:9px 11px;
+  background:#ffd65b;color:#171000;font-weight:900
+}
+.account-list{display:grid;gap:9px}
+.account-row{
+  width:100%;display:grid;grid-template-columns:42px 1fr auto;gap:11px;align-items:center;
+  padding:14px;border-radius:17px;text-align:right;color:#fff;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)
+}
+.account-row .row-icon{
+  width:40px;height:40px;border-radius:13px;background:rgba(183,255,56,.08);
+  color:var(--green);display:grid;place-items:center;font-size:19px
+}
+.account-row b{display:block}.account-row small{color:var(--muted)}
+.account-row .arrow{color:#708076;font-size:18px}
+.account-section-title{margin:20px 2px 10px;color:#9aa79c;font-size:12px}
+.account-logout{
+  width:100%;margin-top:15px;padding:14px;border-radius:16px;
+  border:1px solid rgba(255,95,115,.2);background:rgba(255,95,115,.08);
+  color:#ff8391;font-weight:900
+}
+.profile-form{display:grid;gap:10px}
+.toggle-row{
+  display:flex;justify-content:space-between;align-items:center;padding:13px 0;
+  border-bottom:1px solid rgba(255,255,255,.06)
+}
+.switch{
+  width:49px;height:28px;border-radius:99px;background:#273029;position:relative;border:0
+}
+.switch:after{
+  content:"";position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;
+  background:#fff;transition:.2s
+}
+.switch.on{background:var(--green)}
+.switch.on:after{right:25px;background:#071007}
+
+.fuel-card{
+  margin-top:28px;
+  border-radius:28px;
+  padding:22px;
+  border:1px solid rgba(255,191,0,.22);
+  background:
+    radial-gradient(circle at 85% 10%,rgba(255,193,7,.18),transparent 35%),
+    linear-gradient(145deg,#20190a,#0c1009 70%);
+  box-shadow:0 25px 60px rgba(0,0,0,.45);
+}
+.fuel-head{display:flex;justify-content:space-between;align-items:center}
+.fuel-title{display:flex;align-items:center;gap:12px}
+.fuel-icon{
+  width:50px;height:50px;border-radius:17px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#ffe16b,#ffb300);
+  color:#191000;font-size:26px
+}
+.fuel-title small{display:block;color:#b7aa84;margin-top:3px}
+.fuel-badge{
+  padding:7px 10px;border-radius:99px;
+  background:rgba(255,193,7,.1);border:1px solid rgba(255,193,7,.2);
+  color:#ffd85a;font-size:11px;font-weight:800
+}
+.fuel-gauge{
+  display:grid;grid-template-columns:110px 1fr;gap:18px;
+  align-items:center;margin-top:22px
+}
+.gauge-circle{
+  width:110px;height:110px;border-radius:50%;
+  display:grid;place-items:center;position:relative;
+  background:conic-gradient(#ffc400 var(--fuelPercent),rgba(255,255,255,.08) 0);
+}
+.gauge-circle:before{
+  content:"";position:absolute;inset:9px;border-radius:50%;background:#11140d
+}
+.gauge-value{position:relative;text-align:center;z-index:1}
+.gauge-value strong{display:block;font-size:29px;color:#ffd24c}
+.gauge-value small{color:#a99e7d}
+.fuel-stats{display:grid;gap:10px}
+.fuel-stat{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:11px 13px;border-radius:15px;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)
+}
+.fuel-stat span{color:#a99e7d;font-size:12px}
+.fuel-stat b{color:#fff}
+.station-box{
+  margin-top:15px;padding:15px;border-radius:18px;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)
+}
+.station-row{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.station-info b{display:block}
+.station-info small{color:#a99e7d}
+.distance{
+  color:#ffd24c;font-weight:900;white-space:nowrap
+}
+.station-map{
+  height:95px;margin-top:12px;border-radius:16px;position:relative;overflow:hidden;
+  background:
+    linear-gradient(35deg,transparent 44%,rgba(255,255,255,.06) 45% 49%,transparent 50%),
+    linear-gradient(-25deg,transparent 40%,rgba(255,255,255,.05) 41% 46%,transparent 47%),
+    #111912;
+}
+.map-pin{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:34px;height:34px;border-radius:50% 50% 50% 0;
+  rotate:-45deg;background:#ffc400;display:grid;place-items:center
+}
+.map-pin:after{
+  content:"";width:10px;height:10px;border-radius:50%;background:#181000
+}
+.fuel-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.fuel-actions button{
+  border-radius:15px;padding:13px;font-weight:900
+}
+.fuel-primary{border:0;background:linear-gradient(135deg,#ffe66f,#ffb800);color:#171000}
+.fuel-secondary{border:1px solid rgba(255,193,7,.25);background:rgba(255,193,7,.07);color:#ffd24c}
+.fuel-modal-stat{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0
+}
+.fuel-modal-stat div{
+  padding:13px 7px;text-align:center;border-radius:15px;
+  background:rgba(255,193,7,.07);border:1px solid rgba(255,193,7,.13)
+}
+.fuel-modal-stat b{display:block;color:#ffd24c;font-size:20px}
+.fuel-modal-stat small{color:#a99e7d;font-size:10px}
+@media(max-width:390px){
+  .fuel-gauge{grid-template-columns:1fr}
+  .gauge-circle{margin:auto}
+}
+
+.withdraw-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.pay-method{
+  border:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.02));
+  border-radius:20px;
+  padding:15px;
+  color:#fff;
+  text-align:right;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  min-height:82px;
+}
+.pay-method.selected{
+  border-color:var(--green);
+  box-shadow:0 0 0 2px rgba(183,255,56,.08) inset;
+}
+.pay-logo{
+  width:48px;height:48px;border-radius:15px;
+  display:grid;place-items:center;
+  background:#fff;color:#071007;
+  font-weight:900;font-size:14px;
+  flex:0 0 auto;overflow:hidden;
+}
+.pay-logo img{width:100%;height:100%;object-fit:cover}
+.pay-method b{display:block;font-size:14px}
+.pay-method small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.withdraw-note{
+  margin-top:14px;padding:13px 14px;border-radius:15px;
+  background:rgba(183,255,56,.06);border:1px solid var(--line);
+  color:#aab6ac;font-size:12px;line-height:1.7
+}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:390px){
+  
+
+
+.invite-hero{
+  border-radius:26px;padding:20px;
+  background:
+    radial-gradient(circle at 85% 15%,rgba(183,255,56,.2),transparent 32%),
+    linear-gradient(145deg,#15251a,#0a110c);
+  border:1px solid var(--line);margin-bottom:16px
+}
+.invite-hero h3{margin:0 0 7px;font-size:24px}
+.invite-hero p{margin:0;color:var(--muted);line-height:1.7}
+.invite-summary{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0
+}
+.invite-summary div{
+  padding:13px 7px;text-align:center;border-radius:16px;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)
+}
+.invite-summary b{display:block;font-size:20px;color:var(--green)}
+.invite-summary small{color:var(--muted);font-size:10px}
+.referral-box{
+  padding:14px;border-radius:17px;background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.07);margin-bottom:14px
+}
+.referral-box label{margin:0 0 8px;display:block}
+.referral-link-row{display:grid;grid-template-columns:1fr auto;gap:8px}
+.referral-link-row input{margin:0}
+.referral-link-row button{
+  border:0;border-radius:14px;padding:0 15px;background:var(--green);
+  color:#071007;font-weight:900
+}
+.reward-progress{
+  padding:15px;border-radius:18px;background:rgba(183,255,56,.05);
+  border:1px solid var(--line);margin-bottom:14px
+}
+.reward-progress-head{display:flex;justify-content:space-between;margin-bottom:9px}
+.reward-progress-head span{color:var(--muted);font-size:12px}
+.progress-track{
+  height:10px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden
+}
+.progress-fill{
+  height:100%;width:40%;border-radius:99px;
+  background:linear-gradient(90deg,#99ff22,#ddff74)
+}
+.reward-tiers{display:grid;gap:9px;margin-top:12px}
+.reward-tier{
+  display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;
+  padding:12px;border-radius:15px;background:rgba(255,255,255,.025);
+  border:1px solid rgba(255,255,255,.055)
+}
+.reward-tier .tier-icon{
+  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+  background:rgba(183,255,56,.08);color:var(--green);font-size:20px
+}
+.reward-tier b{display:block}
+.reward-tier small{color:var(--muted)}
+.reward-tier em{
+  font-style:normal;padding:6px 9px;border-radius:99px;
+  background:rgba(255,255,255,.05);color:#b7c3b9;font-size:10px
+}
+.reward-tier.done em{background:rgba(183,255,56,.12);color:var(--green)}
+.invite-list{display:grid;gap:9px}
+.invite-person{
+  display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;
+  padding:13px;border-radius:16px;background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.06)
+}
+.invite-person .person-avatar{
+  width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+  background:rgba(183,255,56,.09);color:var(--green);font-weight:900
+}
+.invite-person b{display:block}
+.invite-person small{color:var(--muted)}
+.person-reward{text-align:left}
+.person-reward strong{display:block;color:var(--green);font-size:13px}
+.person-reward span{color:#ffd35b;font-size:11px}
+.invite-actions{
+  display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px
+}
+.invite-actions button{
+  padding:14px;border-radius:15px;font-weight:900
+}
+.claim-btn{border:0;background:var(--green);color:#071007}
+.share-btn{border:1px solid var(--line);background:rgba(183,255,56,.06);color:var(--green)}
+.demo-warning{
+  margin-top:12px;padding:12px 13px;border-radius:14px;
+  background:rgba(255,193,7,.06);border:1px solid rgba(255,193,7,.14);
+  color:#b7ad8c;font-size:11px;line-height:1.7
+}
+
+.account-cover{
+  height:105px;border-radius:25px 25px 18px 18px;
+  background:
+    radial-gradient(circle at 80% 25%,rgba(183,255,56,.22),transparent 30%),
+    linear-gradient(135deg,#15271a,#0b120d);
+  border:1px solid var(--line);position:relative;margin-bottom:48px
+}
+.account-avatar{
+  position:absolute;right:22px;bottom:-36px;width:76px;height:76px;border-radius:24px;
+  display:grid;place-items:center;background:linear-gradient(135deg,#dbff79,#aaff25);
+  color:#071007;font-size:25px;font-weight:900;border:5px solid #0a110c
+}
+.account-status{
+  position:absolute;left:15px;bottom:15px;padding:7px 10px;border-radius:99px;
+  background:rgba(183,255,56,.1);border:1px solid var(--line);
+  color:var(--green);font-size:11px;font-weight:800
+}
+.account-head{display:flex;justify-content:space-between;align-items:start;margin-bottom:18px}
+.account-head h3{margin:0 0 4px;font-size:23px}
+.account-head small{color:var(--muted)}
+.edit-profile{
+  border:1px solid var(--line);background:rgba(183,255,56,.06);
+  color:var(--green);border-radius:13px;padding:9px 12px;font-weight:800
+}
+.account-id{
+  padding:12px 14px;border-radius:15px;background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;
+  color:#c9d2ca;margin-bottom:14px;font-size:13px
+}
+.account-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:18px
+}
+.account-stat{
+  padding:14px 8px;border-radius:17px;text-align:center;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)
+}
+.account-stat b{display:block;font-size:19px}
+.account-stat small{color:var(--muted);font-size:10px}
+.verify-card{
+  padding:15px;border-radius:18px;border:1px solid rgba(255,193,7,.16);
+  background:rgba(255,193,7,.055);display:flex;gap:12px;align-items:center;margin-bottom:16px
+}
+.verify-icon{
+  width:43px;height:43px;border-radius:14px;background:rgba(255,193,7,.13);
+  display:grid;place-items:center;color:#ffd85a;font-size:21px
+}
+.verify-card b{display:block}.verify-card small{color:#b1a782}
+.verify-card button{
+  margin-right:auto;border:0;border-radius:12px;padding:9px 11px;
+  background:#ffd65b;color:#171000;font-weight:900
+}
+.account-list{display:grid;gap:9px}
+.account-row{
+  width:100%;display:grid;grid-template-columns:42px 1fr auto;gap:11px;align-items:center;
+  padding:14px;border-radius:17px;text-align:right;color:#fff;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)
+}
+.account-row .row-icon{
+  width:40px;height:40px;border-radius:13px;background:rgba(183,255,56,.08);
+  color:var(--green);display:grid;place-items:center;font-size:19px
+}
+.account-row b{display:block}.account-row small{color:var(--muted)}
+.account-row .arrow{color:#708076;font-size:18px}
+.account-section-title{margin:20px 2px 10px;color:#9aa79c;font-size:12px}
+.account-logout{
+  width:100%;margin-top:15px;padding:14px;border-radius:16px;
+  border:1px solid rgba(255,95,115,.2);background:rgba(255,95,115,.08);
+  color:#ff8391;font-weight:900
+}
+.profile-form{display:grid;gap:10px}
+.toggle-row{
+  display:flex;justify-content:space-between;align-items:center;padding:13px 0;
+  border-bottom:1px solid rgba(255,255,255,.06)
+}
+.switch{
+  width:49px;height:28px;border-radius:99px;background:#273029;position:relative;border:0
+}
+.switch:after{
+  content:"";position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;
+  background:#fff;transition:.2s
+}
+.switch.on{background:var(--green)}
+.switch.on:after{right:25px;background:#071007}
+
+.fuel-card{
+  margin-top:28px;
+  border-radius:28px;
+  padding:22px;
+  border:1px solid rgba(255,191,0,.22);
+  background:
+    radial-gradient(circle at 85% 10%,rgba(255,193,7,.18),transparent 35%),
+    linear-gradient(145deg,#20190a,#0c1009 70%);
+  box-shadow:0 25px 60px rgba(0,0,0,.45);
+}
+.fuel-head{display:flex;justify-content:space-between;align-items:center}
+.fuel-title{display:flex;align-items:center;gap:12px}
+.fuel-icon{
+  width:50px;height:50px;border-radius:17px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#ffe16b,#ffb300);
+  color:#191000;font-size:26px
+}
+.fuel-title small{display:block;color:#b7aa84;margin-top:3px}
+.fuel-badge{
+  padding:7px 10px;border-radius:99px;
+  background:rgba(255,193,7,.1);border:1px solid rgba(255,193,7,.2);
+  color:#ffd85a;font-size:11px;font-weight:800
+}
+.fuel-gauge{
+  display:grid;grid-template-columns:110px 1fr;gap:18px;
+  align-items:center;margin-top:22px
+}
+.gauge-circle{
+  width:110px;height:110px;border-radius:50%;
+  display:grid;place-items:center;position:relative;
+  background:conic-gradient(#ffc400 var(--fuelPercent),rgba(255,255,255,.08) 0);
+}
+.gauge-circle:before{
+  content:"";position:absolute;inset:9px;border-radius:50%;background:#11140d
+}
+.gauge-value{position:relative;text-align:center;z-index:1}
+.gauge-value strong{display:block;font-size:29px;color:#ffd24c}
+.gauge-value small{color:#a99e7d}
+.fuel-stats{display:grid;gap:10px}
+.fuel-stat{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:11px 13px;border-radius:15px;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)
+}
+.fuel-stat span{color:#a99e7d;font-size:12px}
+.fuel-stat b{color:#fff}
+.station-box{
+  margin-top:15px;padding:15px;border-radius:18px;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)
+}
+.station-row{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.station-info b{display:block}
+.station-info small{color:#a99e7d}
+.distance{
+  color:#ffd24c;font-weight:900;white-space:nowrap
+}
+.station-map{
+  height:95px;margin-top:12px;border-radius:16px;position:relative;overflow:hidden;
+  background:
+    linear-gradient(35deg,transparent 44%,rgba(255,255,255,.06) 45% 49%,transparent 50%),
+    linear-gradient(-25deg,transparent 40%,rgba(255,255,255,.05) 41% 46%,transparent 47%),
+    #111912;
+}
+.map-pin{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:34px;height:34px;border-radius:50% 50% 50% 0;
+  rotate:-45deg;background:#ffc400;display:grid;place-items:center
+}
+.map-pin:after{
+  content:"";width:10px;height:10px;border-radius:50%;background:#181000
+}
+.fuel-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.fuel-actions button{
+  border-radius:15px;padding:13px;font-weight:900
+}
+.fuel-primary{border:0;background:linear-gradient(135deg,#ffe66f,#ffb800);color:#171000}
+.fuel-secondary{border:1px solid rgba(255,193,7,.25);background:rgba(255,193,7,.07);color:#ffd24c}
+.fuel-modal-stat{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0
+}
+.fuel-modal-stat div{
+  padding:13px 7px;text-align:center;border-radius:15px;
+  background:rgba(255,193,7,.07);border:1px solid rgba(255,193,7,.13)
+}
+.fuel-modal-stat b{display:block;color:#ffd24c;font-size:20px}
+.fuel-modal-stat small{color:#a99e7d;font-size:10px}
+@media(max-width:390px){
+  .fuel-gauge{grid-template-columns:1fr}
+  .gauge-circle{margin:auto}
+}
+
+.withdraw-grid{grid-template-columns:1fr}
+  .field-row{grid-template-columns:1fr}
+}
+
+@media(max-width:420px){
+  .logo{margin-bottom:62px}
+  .step{min-height:112px;margin-bottom:48px;font-size:27px}
+  .amount{font-size:57px}.until{font-size:31px}.eq{font-size:48px}
+}
+</style>
+</head>
+<body>
+
+<span class="symbol s1">+</span>
+<span class="symbol s2">+</span>
+<span class="symbol s3">=</span>
+<span class="symbol s4">+</span>
+<span class="symbol s5">+</span>
+<span class="symbol s6 g">+</span>
+<span class="symbol s7">+</span>
+
+<div class="page" id="landing">
+  <div class="logo">D<span>•</span>MO</div>
+
+  <button class="step" onclick="openRegister()">
+    <span>سجّل</span>
+    <span class="ico">♙</span>
+  </button>
+
+  <button class="step" onclick="openInvite()">
+    <span>ادعُ أصدقاءك</span>
+    <span class="ico">♧</span>
+  </button>
+
+  <button class="step" onclick="openTradeFromLanding()">
+    <span>أول صفقة</span>
+    <span class="ico">⌁</span>
+  </button>
+
+  <div class="reward">
+    <div class="amount">100 USDT</div>
+    <div class="until">حتى</div>
+    <div class="eq">=</div>
+  </div>
+
+  <div class="disclaimer">هدية ترحيبية: 100 USDT افتراضي فور التسجيل — لا توجد أموال حقيقية</div>
+  <button class="start" onclick="openRegister()">ابدأ واستلم 100 USDT تجريبي</button>
+</div>
+
+<div class="page hidden" id="dashboard">
+  <div class="top">
+    <div class="user">
+      <small>مرحباً بك 👋</small>
+      <h2 id="nameLabel">متداول تجريبي</h2>
+    </div>
+    <div class="avatar">DT</div>
+  </div>
+
+  <div class="wallet">
+    <div class="wallet-head">
+      <span>المحفظة التجريبية</span>
+      <button onclick="toggleBalance()">◉</button>
+    </div>
+    <div class="balance" id="balanceText">$100.00</div>
+    <div class="sub">
+      <span>≈ <b id="iqd">131,000</b> د.ع</span>
+      <span id="profit" class="pos">+0.00%</span>
+    </div>
+    <div class="actions">
+      <button onclick="openWithdraw()">⇧<span>سحب الأرباح</span></button>
+      <button onclick="openInvite()">♧<span>دعوة أصدقاء</span></button>
+      <button onclick="shareInvite()">↗<span>مشاركة</span></button>
+    </div>
+  </div>
+
+
+  <div class="fuel-card">
+    <div class="fuel-head">
+      <div class="fuel-title">
+        <div class="fuel-icon">⛽</div>
+        <div>
+          <b>البنزين السوبر مجاناً</b>
+          <small>رصيد وقود تجريبي</small>
+        </div>
+      </div>
+      <span class="fuel-badge">عرض إضافي</span>
+    </div>
+
+    <div class="fuel-gauge">
+      <div class="gauge-circle" id="fuelGauge" style="--fuelPercent:70%">
+        <div class="gauge-value">
+          <strong id="fuelLiters">1000</strong>
+          <small>لتر عندك</small>
+        </div>
+      </div>
+      <div class="fuel-stats">
+        <div class="fuel-stat">
+          <span>الوقود المجاني المتوفر</span>
+          <b id="availableFuel">1000 لتر</b>
+        </div>
+        <div class="fuel-stat">
+          <span>المستخدم</span>
+          <b id="usedFuel">0 لتر</b>
+        </div>
+        <div class="fuel-stat">
+          <span>نوع الوقود</span>
+          <b>سوبر 98</b>
+        </div>
+      </div>
+    </div>
+
+    <div class="station-box">
+      <div class="station-row">
+        <div class="station-info">
+          <b id="nearestStation">نقطة وقود تجريبية — كركوك</b>
+          <small id="stationAddress">طريق بغداد، قرب المركز</small>
+        </div>
+        <div class="distance" id="stationDistance">1.8 كم</div>
+      </div>
+      <div class="station-map" id="stationMap">
+        <div class="map-pin"></div>
+      </div>
+      <button class="fuel-secondary" id="directionsBtn" style="width:100%;margin-top:10px" onclick="openDirections()" disabled>
+        فتح الاتجاهات إلى النقطة
+      </button>
+    </div>
+
+    <div class="fuel-actions">
+      <button class="fuel-primary" onclick="openFuel()">استخدام الوقود المجاني</button>
+      <button class="fuel-secondary" onclick="findNearestStation()">أقرب نقطة إليك</button>
+    </div>
+  </div>
+
+
+  <div class="section">
+    <div class="title"><h3>السوق التجريبي</h3><button onclick="refreshPrices()">تحديث</button></div>
+    <div class="market" id="market"></div>
+  </div>
+
+  <div class="section" id="tradeSection">
+    <div class="title"><h3>صفقة سريعة</h3><span style="color:var(--green);font-size:12px">● مباشر افتراضي</span></div>
+    <div class="tradebox">
+      <label>الأصل
+        <select id="asset">
+          <option>BTC</option><option>ETH</option><option>SOL</option>
+        </select>
+      </label>
+      <label>المبلغ الافتراضي
+        <input id="tradeAmount" type="number" value="10" min="1">
+      </label>
+      <div class="btns">
+        <button class="buy" onclick="trade('شراء')">شراء تجريبي</button>
+        <button class="sell" onclick="trade('بيع')">بيع تجريبي</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="title"><h3>آخر العمليات</h3><button onclick="clearHistory()">مسح</button></div>
+    <div class="history" id="history"></div>
+  </div>
+</div>
+
+<div class="nav hidden" id="nav">
+  <button class="active">⌂<span>الرئيسية</span></button>
+  <button onclick="openFuel()">⛽<span>الوقود</span></button>
+  <button onclick="openWithdraw()">⇧<span>السحب</span></button>
+  <button onclick="openAccount()">♙<span>الحساب</span></button>
+</div>
+
+<div class="modal" id="registerModal">
+  <div class="card">
+    <button class="close" onclick="closeModal()">×</button>
+    <h3>إنشاء حساب تجريبي</h3>
+    <p>اكتب اسمك فقط، وبعدها تحصل على 100 USDT افتراضي داخل المحفظة.</p>
+    <input id="nameInput" placeholder="اسمك أو لقبك">
+    <button class="start" onclick="createAccount()">إنشاء الحساب</button>
+  </div>
+</div>
+
+<div class="modal" id="actionModal">
+  <div class="card">
+    <button class="close" onclick="closeModal()">×</button>
+    <h3 id="actionTitle">إيداع وهمي</h3>
+    <p id="actionDesc">هذه العملية افتراضية فقط.</p>
+    <input id="actionAmount" type="number" value="25" min="1">
+    <button class="start" onclick="confirmAction()">تأكيد العملية التجريبية</button>
+  </div>
+</div>
+
+
+
+
+
+<div class="modal" id="accountModal">
+  <div class="card">
+    <button class="close" onclick="closeModal()">×</button>
+
+    <div class="account-cover">
+      <div class="account-avatar" id="accountAvatar">DT</div>
+      <div class="account-status">● حساب تجريبي نشط</div>
+    </div>
+
+    <div class="account-head">
+      <div>
+        <h3 id="accountName">متداول تجريبي</h3>
+        <small id="accountEmail">demo@example.com</small>
+      </div>
+      <button class="edit-profile" onclick="openEditProfile()">تعديل الملف</button>
+    </div>
+
+    <div class="account-id">
+      <span>رقم الحساب</span>
+      <b id="accountId">DT-100001</b>
+    </div>
+
+    <div class="account-stats">
+      <div class="account-stat"><b id="accountBalanceStat">$100</b><small>الرصيد</small></div>
+      <div class="account-stat"><b id="accountTradesStat">0</b><small>العمليات</small></div>
+      <div class="account-stat"><b id="accountFuelStat">7L</b><small>الوقود</small></div>
+    </div>
+
+    <div class="verify-card">
+      <div class="verify-icon">✓</div>
+      <div><b>التحقق التجريبي</b><small>حساب العرض مفعّل للاستخدام</small></div>
+      <button onclick="showToast('الحساب التجريبي مفعّل')">مفعّل</button>
+    </div>
+
+    <div class="account-section-title">إدارة الحساب</div>
+    <div class="account-list">
+      <button class="account-row" onclick="openEditProfile()">
+        <span class="row-icon">♙</span>
+        <span><b>المعلومات الشخصية</b><small>الاسم والبريد ورقم الهاتف التجريبي</small></span>
+        <span class="arrow">‹</span>
+      </button>
+      <button class="account-row" onclick="openSecurity()">
+        <span class="row-icon">⌾</span>
+        <span><b>الأمان والخصوصية</b><small>رمز الدخول والإشعارات</small></span>
+        <span class="arrow">‹</span>
+      </button>
+      <button class="account-row" onclick="openInvite()">
+        <span class="row-icon">♧</span>
+        <span><b>دعوة الأصدقاء</b><small>رابط الدعوة ومشاركة الحساب</small></span>
+        <span class="arrow">‹</span>
+      </button>
+      <button class="account-row" onclick="openWithdraw()">
+        <span class="row-icon">⇧</span>
+        <span><b>طرق السحب</b><small>إدارة طرق السحب التجريبية</small></span>
+        <span class="arrow">‹</span>
+      </button>
+    </div>
+
+    <div class="account-section-title">المساعدة والإعدادات</div>
+    <div class="account-list">
+      <button class="account-row" onclick="showToast('تم فتح مركز المساعدة التجريبي')">
+        <span class="row-icon">?</span>
+        <span><b>مركز المساعدة</b><small>الأسئلة الشائعة والدعم</small></span>
+        <span class="arrow">‹</span>
+      </button>
+      <button class="account-row" onclick="showToast('الإصدار التجريبي 1.0')">
+        <span class="row-icon">i</span>
+        <span><b>عن التطبيق</b><small>الإصدار والسياسات التجريبية</small></span>
+        <span class="arrow">‹</span>
+      </button>
+    </div>
+
+    <button class="account-logout" onclick="demoLogout()">تسجيل الخروج من الحساب التجريبي</button>
+  </div>
+</div>
+
+<div class="modal" id="editProfileModal">
+  <div class="card">
+    <button class="close" onclick="closeModal()">×</button>
+    <h3>تعديل الملف الشخصي</h3>
+    <p>هذه البيانات محلية وتجريبية فقط.</p>
+    <div class="profile-form">
+      <label>الاسم
+        <input id="editName" placeholder="الاسم">
+      </label>
+      <label>البريد التجريبي
+        <input id="editEmail" type="email" placeholder="demo@example.com">
+      </label>
+      <label>رقم الهاتف التجريبي
+        <input id="editPhone" placeholder="07XXXXXXXXX">
+      </label>
+    </div>
+    <button class="start" onclick="saveProfile()">حفظ التغييرات</button>
+  </div>
+</div>
+
+<div class="modal" id="securityModal">
+  <div class="card">
+    <button class="close" onclick="closeModal()">×</button>
+    <h3>الأمان والخصوصية</h3>
+    <p>إعدادات عرض محلية داخل المتصفح.</p>
+
+    <div class="toggle-row">
+      <div><b>رمز دخول تجريبي</b><small style="display:block;color:var(--muted)">قفل الواجهة عند فتحها</small></div>
+      <button class="switch on" onclick="this.classList.toggle('on')"></button>
+    </div>
+    <div class="toggle-row">
+      <div><b>إشعارات العمليات</b><small style="display:block;color:var(--muted)">تنبيه بعد الصفقة أو السحب</small></div>
+      <button class="switch on" onclick="this.classList.toggle('on')"></button>
+    </div>
+    <div class="toggle-row">
+      <div><b>إخفاء الرصيد</b><small style="display:block;color:var(--muted)">إخفاء أرقام المحفظة</small></div>
+      <button class="switch" onclick="this.classList.toggle('on');toggleBalance()"></button>
+    </div>
+
+    <div class="withdraw-note">
+      لا تُدخل كلمة مرور حقيقية أو رمز تحقق أو بيانات مصرفية داخل نموذج العرض.
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="fuelModal">
+  <div class="card">
+    <button class="close" onclick="closeModal()">×</button>
+    <h3>البنزين السوبر المجاني</h3>
+    <p>هذا القسم تجريبي للعرض. اختر كمية الوقود التي تريد استخدامها من رصيدك الافتراضي.</p>
+
+    <div class="fuel-modal-stat">
+      <div><b id="modalFuelBalance">1000</b><small>رصيدك باللتر</small></div>
+      <div><b>1000</b><small>المتوفر اليوم</small></div>
+      <div><b>98</b><small>أوكتان سوبر</small></div>
+    </div>
+
+    <label>كمية الوقود
+      <select id="fuelAmount">
+<option value="50">50 لتر</option>
+<option value="100">100 لتر</option>
+<option value="200">200 لتر</option>
+<option value="300">300 لتر</option>
+<option value="500">500 لتر</option>
+<option value="1000">1000 لتر</option>
+</select>
+    </label>
+
+    <label>نقطة الوقود
+      <select id="fuelStationSelect">
+        <option>نقطة وقود تجريبية — كركوك</option>
+        <option>نقطة وقود تجريبية — بغداد</option>
+        <option>نقطة وقود تجريبية — أربيل</option>
+        <option>نقطة وقود تجريبية — الموصل</option>
+      </select>
+    </label>
+
+    <div class="withdraw-note">
+      لا يوجد حجز أو وقود حقيقي في هذه النسخة. الأرقام والنقاط المعروضة تجريبية فقط.
+    </div>
+
+    <button class="start" onclick="redeemFuel()">تأكيد استخدام الوقود الوهمي</button>
+  </div>
+</div>
+
+<div class="modal" id="withdrawModal">
+  <div class="card">
+    <button class="close" onclick="closeModal()">×</button>
+    <h3>سحب الأرباح التجريبي</h3>
+    <p>اختر طريقة السحب. جميع العمليات داخل هذه النسخة وهمية ولا يتم إرسال أموال حقيقية.</p>
+
+    <div class="withdraw-grid" id="withdrawMethods">
+      <button class="pay-method selected" data-method="زين كاش" onclick="selectMethod(this)">
+        <span class="pay-logo">ZC</span>
+        <span><b>زين كاش</b><small>محفظة هاتف عراقية</small></span>
+      </button>
+      <button class="pay-method" data-method="آسيا حوالة" onclick="selectMethod(this)">
+        <span class="pay-logo">AH</span>
+        <span><b>آسيا حوالة</b><small>تحويل عبر رقم الهاتف</small></span>
+      </button>
+      <button class="pay-method" data-method="فاست باي" onclick="selectMethod(this)">
+        <span class="pay-logo">FP</span>
+        <span><b>فاست باي</b><small>محفظة ودفع إلكتروني</small></span>
+      </button>
+      <button class="pay-method" data-method="كي كارد" onclick="selectMethod(this)">
+        <span class="pay-logo">QI</span>
+        <span><b>كي كارد</b><small>بطاقة دفع عراقية</small></span>
+      </button>
+      <button class="pay-method" data-method="ماستر كارد" onclick="selectMethod(this)">
+        <span class="pay-logo">MC</span>
+        <span><b>ماستر كارد</b><small>بطاقة مصرفية</small></span>
+      </button>
+      <button class="pay-method" data-method="فيزا" onclick="selectMethod(this)">
+        <span class="pay-logo">VISA</span>
+        <span><b>فيزا</b><small>بطاقة مصرفية</small></span>
+      </button>
+      <button class="pay-method" data-method="تحويل مصرفي" onclick="selectMethod(this)">
+        <span class="pay-logo">BANK</span>
+        <span><b>تحويل مصرفي</b><small>إلى حساب بنكي</small></span>
+      </button>
+      <button class="pay-method" data-method="USDT" onclick="selectMethod(this)">
+        <span class="pay-logo">₮</span>
+        <span><b>USDT تجريبي</b><small>محفظة رقمية وهمية</small></span>
+      </button>
+      <button class="pay-method" data-method="وكيل نقدي" onclick="selectMethod(this)">
+        <span class="pay-logo">IQD</span>
+        <span><b>وكيل نقدي</b><small>استلام تجريبي من وكيل</small></span>
+      </button>
+      <button class="pay-method" data-method="محفظة أخرى" onclick="selectMethod(this)">
+        <span class="pay-logo">+</span>
+        <span><b>محفظة أخرى</b><small>طريقة إضافية تجريبية</small></span>
+      </button>
+    </div>
+
+    <div class="field-row" style="margin-top:14px">
+      <label>المبلغ
+        <input id="withdrawAmount" type="number" value="10" min="1">
+      </label>
+      <label>رقم الهاتف أو الحساب
+        <input id="withdrawAccount" type="text" placeholder="07XXXXXXXXX">
+      </label>
+    </div>
+
+    <div class="withdraw-note">
+      تنبيه: هذا نموذج عرض فقط. لا تدخل بيانات بطاقة حقيقية أو رمز سري أو رمز تحقق.
+    </div>
+
+    <button class="start" onclick="confirmWithdraw()">تأكيد السحب الوهمي</button>
+  </div>
+</div>
+
+
+<div class="modal" id="inviteModal">
+  <div class="card">
+    <button class="close" onclick="closeModal()">×</button>
+
+    <div class="invite-hero">
+      <h3>دعوة الأصدقاء</h3>
+      <p>شارك رابطك التجريبي واحصل على مكافآت وهمية من المال والوقود داخل المحاكي.</p>
+    </div>
+
+    <div class="invite-summary">
+      <div><b id="inviteCount">2</b><small>أصدقاء مدعوون</small></div>
+      <div><b id="inviteCash">$20</b><small>أرباح وهمية</small></div>
+      <div><b id="inviteFuel">100L</b><small>وقود وهمي</small></div>
+    </div>
+
+    <div class="referral-box">
+      <label>رابط الدعوة الأول</label>
+      <div class="referral-link-row">
+        <input id="inviteLink" value="https://example.com/invite/DEMO100-A" readonly>
+        <button onclick="copyInvite()">نسخ</button>
+      </div>
+
+      <label style="margin-top:14px">رابط الدعوة الثاني</label>
+      <div class="referral-link-row">
+        <input id="inviteLink2" value="https://example.com/invite/DEMO100-B" readonly>
+        <button onclick="copyInvite2()">نسخ</button>
+      </div>
+    </div>
+
+    <div class="reward-progress">
+      <div class="reward-progress-head">
+        <b>تقدم مكافآت الدعوات</b>
+        <span id="inviteProgressText">2 من 5</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="inviteProgressFill"></div>
+      </div>
+
+      <div class="reward-tiers">
+        <div class="reward-tier done">
+          <div class="tier-icon">$</div>
+          <div><b>أول صديق</b><small>10$ وهمية + 5 لتر</small></div>
+          <em>مكتمل</em>
+        </div>
+        <div class="reward-tier done">
+          <div class="tier-icon">⛽</div>
+          <div><b>صديقان</b><small>10$ وهمية + 5 لتر</small></div>
+          <em>مكتمل</em>
+        </div>
+        <div class="reward-tier">
+          <div class="tier-icon">★</div>
+          <div><b>5 أصدقاء</b><small>50$ وهمية + 25 لتر</small></div>
+          <em>متبقي 3</em>
+        </div>
+      </div>
+    </div>
+
+    <div class="account-section-title">قائمة الأصدقاء المدعوين</div>
+    <div class="invite-list" id="inviteFriendsList">
+      <div class="invite-person">
+        <div class="person-avatar">ع</div>
+        <div><b>علي محمد</b><small>انضم اليوم • حساب تجريبي</small></div>
+        <div class="person-reward"><strong>+10$</strong><span>+5 لتر</span></div>
+      </div>
+      <div class="invite-person">
+        <div class="person-avatar">س</div>
+        <div><b>سجاد أحمد</b><small>انضم أمس • حساب تجريبي</small></div>
+        <div class="person-reward"><strong>+10$</strong><span>+5 لتر</span></div>
+      </div>
+    </div>
+
+    <div class="invite-actions">
+      <button class="claim-btn" onclick="claimInviteRewards()">استلام المكافآت الوهمية</button>
+      <button class="share-btn" onclick="shareInvite()">مشاركة الرابط</button>
+    </div>
+
+    <div class="demo-warning">
+      هذه الواجهة للعرض فقط. الدعوات والمكافآت والأموال والوقود جميعها وهمية داخل المحاكي.
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let state={
+  name:localStorage.getItem('dt_name')||'',
+  balance:Number(localStorage.getItem('dt_balance')||100),
+  hidden:false,
+  history:JSON.parse(localStorage.getItem('dt_history')||'[]'),
+  prices:{BTC:68240.40,ETH:3565.20,SOL:148.70},
+  fuel:Number(localStorage.getItem('dt_fuel')||1000),
+  action:'deposit'
+};
+
+function save(){
+  localStorage.setItem('dt_name',state.name);
+  localStorage.setItem('dt_balance',state.balance.toFixed(2));
+  localStorage.setItem('dt_history',JSON.stringify(state.history));
+  localStorage.setItem('dt_fuel',state.fuel.toFixed(1));
+}
+function showToast(t){
+  const el=document.getElementById('toast');
+  el.textContent=t;el.classList.add('show');
+  clearTimeout(window.tt);window.tt=setTimeout(()=>el.classList.remove('show'),2200);
+}
+function openRegister(){document.getElementById('registerModal').classList.add('show')}
+function closeModal(){
+function restoreNearestStation(){
+  const saved=localStorage.getItem('dt_nearest_station');
+  if(!saved) return;
+  try{
+    nearestFuelStation=JSON.parse(saved);
+    document.getElementById('nearestStation').textContent=nearestFuelStation.name;
+    document.getElementById('stationAddress').textContent=nearestFuelStation.address;
+    document.getElementById('stationDistance').textContent=nearestFuelStation.distance.toFixed(1)+' كم';
+    document.getElementById('directionsBtn').disabled=false;
+  }catch(e){}
+}
+
+document.querySelectorAll('.modal').forEach(x=>x.classList.remove('show'))}
+function createAccount(){
+  state.name=document.getElementById('nameInput').value.trim()||'متداول تجريبي';
+  if(!localStorage.getItem('dt_created')){
+    state.balance=100;
+    addHistory('هدية البداية التجريبية',100);
+    localStorage.setItem('dt_created','1');
+  }
+  save();closeModal();showDashboard();showToast('تم منحك 100 USDT افتراضي');
+}
+function showDashboard(){
+  document.getElementById('landing').classList.add('hidden');
+  document.getElementById('dashboard').classList.remove('hidden');
+  document.getElementById('nav').classList.remove('hidden');
+  render();
+}
+function render(){
+  document.getElementById('nameLabel').textContent=state.name||'متداول تجريبي';
+  document.getElementById('balanceText').textContent=state.hidden?'••••••':'$'+state.balance.toFixed(2);
+  document.getElementById('iqd').textContent=Math.round(state.balance*1310).toLocaleString('en-US');
+  renderMarket();renderHistory();renderFuel();
+}
+function renderMarket(){
+  const ch={BTC:'+1.24%',ETH:'+0.82%',SOL:'-0.43%'};
+  document.getElementById('market').innerHTML=Object.entries(state.prices).map(([k,v])=>`
+  <div class="asset">
+    <div class="coin">${k[0]}</div>
+    <div><b>${k} / USDT</b><small>سعر افتراضي</small></div>
+    <div class="price"><b>$${v.toLocaleString('en-US',{maximumFractionDigits:2})}</b>
+    <span style="${ch[k][0]=='-'?'color:#ff8391':''}">${ch[k]}</span></div>
+  </div>`).join('');
+}
+function refreshPrices(){
+  Object.keys(state.prices).forEach(k=>state.prices[k]*=(1+(Math.random()-.5)/100));
+  renderMarket();showToast('تم تحديث الأسعار الافتراضية');
+}
+function toggleBalance(){state.hidden=!state.hidden;render()}
+function addHistory(title,amount){
+  state.history.unshift({title,amount,time:new Date().toLocaleString('ar-IQ')});
+  save();renderHistory();
+}
+function renderHistory(){
+  const box=document.getElementById('history');
+  if(!state.history.length){box.innerHTML='<div style="text-align:center;color:#7f8b81;padding:22px">لا توجد عمليات بعد</div>';return}
+  box.innerHTML=state.history.slice(0,8).map(x=>`
+    <div class="item">
+      <div><b>${x.title}</b><small>${x.time}</small></div>
+      <div class="${x.amount>=0?'pos':'neg'}">${x.amount>=0?'+':''}$${x.amount.toFixed(2)}</div>
+    </div>`).join('');
+}
+function openAction(type){
+  state.action=type;
+  const m={
+    deposit:['إيداع وهمي','سيضاف المبلغ إلى المحفظة الافتراضية فقط.'],
+    withdraw:['سحب تجريبي','لن يتم إرسال أي أموال حقيقية.'],
+    transfer:['تحويل داخلي','محاكاة تحويل داخل الحساب التجريبي.']
+  };
+  document.getElementById('actionTitle').textContent=m[type][0];
+  document.getElementById('actionDesc').textContent=m[type][1];
+  document.getElementById('actionModal').classList.add('show');
+}
+function confirmAction(){
+  let a=Math.max(1,Number(document.getElementById('actionAmount').value)||0);
+  if(state.action==='deposit'){
+    state.balance+=a;addHistory('إيداع افتراضي',a);
+  }else{
+    if(a>state.balance){showToast('الرصيد غير كافٍ');return}
+    state.balance-=a;addHistory(state.action==='withdraw'?'سحب تجريبي':'تحويل داخلي',-a);
+  }
+  save();render();closeModal();showToast('تمت العملية التجريبية');
+}
+function trade(type){
+  const a=Math.max(1,Number(document.getElementById('tradeAmount').value)||0);
+  if(a>state.balance){showToast('الرصيد غير كافٍ');return}
+  const asset=document.getElementById('asset').value;
+  const result=Number((a*(Math.random()*.08-.03)).toFixed(2));
+  state.balance=Math.max(0,state.balance+result);
+  addHistory(type+' '+asset+' تجريبي',result);
+  document.getElementById('profit').textContent=(result>=0?'+':'')+((result/a)*100).toFixed(2)+'%';
+  document.getElementById('profit').className=result>=0?'pos':'neg';
+  render();showToast('تم تنفيذ الصفقة التجريبية');
+}
+function clearHistory(){state.history=[];save();renderHistory();showToast('تم مسح السجل')}
+function goTrade(){document.getElementById('tradeSection').scrollIntoView({behavior:'smooth'})}
+function openInvite(){updateInviteUI();document.getElementById('inviteModal').classList.add('show')}
+function openTradeFromLanding(){showDashboard();setTimeout(()=>goTrade(),250)}
+
+
+
+
+
+function profileData(){
+  return {
+    email:localStorage.getItem('dt_email')||'demo@example.com',
+    phone:localStorage.getItem('dt_phone')||'07XXXXXXXXX'
+  };
+}
+
+function openAccount(){
+  const p=profileData();
+  const initials=(state.name||'DT').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+  document.getElementById('accountName').textContent=state.name||'متداول تجريبي';
+  document.getElementById('accountEmail').textContent=p.email;
+  document.getElementById('accountAvatar').textContent=initials||'DT';
+  document.getElementById('accountBalanceStat').textContent='$'+state.balance.toFixed(0);
+  document.getElementById('accountTradesStat').textContent=state.history.length;
+  document.getElementById('accountFuelStat').textContent=state.fuel.toFixed(1)+'L';
+
+  let id=localStorage.getItem('dt_account_id');
+  if(!id){
+    id='DT-'+String(Math.floor(100000+Math.random()*899999));
+    localStorage.setItem('dt_account_id',id);
+  }
+  document.getElementById('accountId').textContent=id;
+  document.getElementById('accountModal').classList.add('show');
+}
+
+function openEditProfile(){
+  const p=profileData();
+  document.getElementById('editName').value=state.name||'';
+  document.getElementById('editEmail').value=p.email;
+  document.getElementById('editPhone').value=p.phone;
+  closeModal();
+  document.getElementById('editProfileModal').classList.add('show');
+}
+
+function saveProfile(){
+  const name=document.getElementById('editName').value.trim()||'متداول تجريبي';
+  const email=document.getElementById('editEmail').value.trim()||'demo@example.com';
+  const phone=document.getElementById('editPhone').value.trim()||'07XXXXXXXXX';
+
+  state.name=name;
+  localStorage.setItem('dt_email',email);
+  localStorage.setItem('dt_phone',phone);
+  save();
+  render();
+  closeModal();
+  showToast('تم تحديث الملف التجريبي');
+}
+
+function openSecurity(){
+  closeModal();
+  document.getElementById('securityModal').classList.add('show');
+}
+
+function demoLogout(){
+  localStorage.removeItem('dt_name');
+  state.name='';
+  closeModal();
+  document.getElementById('dashboard').classList.add('hidden');
+  document.getElementById('nav').classList.add('hidden');
+  document.getElementById('landing').classList.remove('hidden');
+  showToast('تم تسجيل الخروج من الحساب التجريبي');
+}
+
+function renderFuel(){
+  const maxFuel=1000;
+  const percent=Math.max(0,Math.min(100,(state.fuel/maxFuel)*100));
+  const liters=document.getElementById('fuelLiters');
+  const gauge=document.getElementById('fuelGauge');
+  const modalBalance=document.getElementById('modalFuelBalance');
+  const available=document.getElementById('availableFuel');
+  const used=document.getElementById('usedFuel');
+
+  if(liters) liters.textContent=state.fuel.toFixed(1);
+  if(gauge) gauge.style.setProperty('--fuelPercent',percent+'%');
+  if(modalBalance) modalBalance.textContent=state.fuel.toFixed(1);
+  if(available) available.textContent=maxFuel+' لتر';
+  if(used) used.textContent=(maxFuel-state.fuel).toFixed(1)+' لتر';
+}
+
+function openFuel(){
+  renderFuel();
+  document.getElementById('fuelModal').classList.add('show');
+}
+
+function redeemFuel(){
+  const amount=Math.max(50, Number(document.getElementById('fuelAmount').value)||50);
+  const station=document.getElementById('fuelStationSelect').value;
+
+  if(amount>state.fuel){
+    showToast('رصيد الوقود التجريبي غير كافٍ');
+    return;
+  }
+
+  state.fuel-=amount;
+  addHistory('استخدام '+amount+' لتر سوبر في '+station,0);
+  save();
+  render();
+  closeModal();
+  showToast('تم حجز الوقود الوهمي بنجاح');
+}
+
+const fuelStations = [
+  {name:'نقطة وقود — كركوك المركز', address:'وسط مدينة كركوك', lat:35.4681, lng:44.3922},
+  {name:'نقطة وقود — طريق بغداد كركوك', address:'المدخل الجنوبي لمدينة كركوك', lat:35.4058, lng:44.3555},
+  {name:'نقطة وقود — أربيل المركز', address:'وسط مدينة أربيل', lat:36.1911, lng:44.0092},
+  {name:'نقطة وقود — بغداد الكرادة', address:'منطقة الكرادة، بغداد', lat:33.3015, lng:44.4387},
+  {name:'نقطة وقود — الموصل المركز', address:'وسط مدينة الموصل', lat:36.3456, lng:43.1575},
+  {name:'نقطة وقود — السليمانية المركز', address:'وسط مدينة السليمانية', lat:35.5613, lng:45.4309},
+  {name:'نقطة وقود — النجف المركز', address:'وسط مدينة النجف', lat:32.0000, lng:44.3300},
+  {name:'نقطة وقود — البصرة المركز', address:'وسط مدينة البصرة', lat:30.5085, lng:47.7804}
+];
+
+let nearestFuelStation = null;
+
+function distanceKm(lat1, lon1, lat2, lon2){
+  const R = 6371;
+  const dLat = (lat2-lat1) * Math.PI / 180;
+  const dLon = (lon2-lon1) * Math.PI / 180;
+  const a =
+    Math.sin(dLat/2) * Math.sin(dLat/2) +
+    Math.cos(lat1*Math.PI/180) * Math.cos(lat2*Math.PI/180) *
+    Math.sin(dLon/2) * Math.sin(dLon/2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+
+function findNearestStation(){
+  const station=document.getElementById('nearestStation');
+  const address=document.getElementById('stationAddress');
+  const distance=document.getElementById('stationDistance');
+  const directions=document.getElementById('directionsBtn');
+
+  if(!navigator.geolocation){
+    showToast('المتصفح لا يدعم تحديد الموقع');
+    return;
+  }
+
+  station.textContent='جاري تحديد موقعك...';
+  address.textContent='يرجى السماح بالوصول إلى الموقع';
+  distance.textContent='...';
+  showToast('جاري البحث عن أقرب نقطة...');
+
+  navigator.geolocation.getCurrentPosition(
+    position=>{
+      const userLat=position.coords.latitude;
+      const userLng=position.coords.longitude;
+
+      nearestFuelStation = fuelStations
+        .map(point=>({...point, distance:distanceKm(userLat,userLng,point.lat,point.lng)}))
+        .sort((a,b)=>a.distance-b.distance)[0];
+
+      station.textContent=nearestFuelStation.name;
+      address.textContent=nearestFuelStation.address;
+      distance.textContent=nearestFuelStation.distance.toFixed(1)+' كم';
+      directions.disabled=false;
+
+      localStorage.setItem('dt_nearest_station', JSON.stringify(nearestFuelStation));
+      showToast('تم تحديد أقرب نقطة بنجاح');
+    },
+    error=>{
+      station.textContent='تعذر تحديد الموقع';
+      address.textContent=error.code===1
+        ? 'فعّل إذن الموقع من إعدادات المتصفح'
+        : 'تأكد من تشغيل GPS والإنترنت';
+      distance.textContent='—';
+      showToast('تعذر الوصول إلى موقعك');
+    },
+    {enableHighAccuracy:true,timeout:15000,maximumAge:60000}
+  );
+}
+
+function openDirections(){
+  if(!nearestFuelStation){
+    const saved=localStorage.getItem('dt_nearest_station');
+    if(saved) nearestFuelStation=JSON.parse(saved);
+  }
+  if(!nearestFuelStation){
+    showToast('حدد أقرب نقطة أولاً');
+    return;
+  }
+
+  const url='https://www.google.com/maps/dir/?api=1&destination='+
+    encodeURIComponent(nearestFuelStation.lat+','+nearestFuelStation.lng);
+  window.open(url,'_blank','noopener');
+}
+
+let selectedWithdrawMethod='زين كاش';
+
+function openWithdraw(){
+  document.getElementById('withdrawModal').classList.add('show');
+}
+
+function selectMethod(btn){
+  document.querySelectorAll('.pay-method').forEach(x=>x.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedWithdrawMethod=btn.dataset.method;
+}
+
+function confirmWithdraw(){
+  const amount=Math.max(1,Number(document.getElementById('withdrawAmount').value)||0);
+  const account=document.getElementById('withdrawAccount').value.trim();
+
+  if(amount>state.balance){
+    showToast('الرصيد التجريبي غير كافٍ');
+    return;
+  }
+  if(!account){
+    showToast('اكتب رقم هاتف أو حساب تجريبي');
+    return;
+  }
+
+  state.balance-=amount;
+  addHistory('سحب وهمي عبر '+selectedWithdrawMethod,-amount);
+  save();
+  render();
+  closeModal();
+  showToast('تم إرسال طلب السحب الوهمي');
+}
+
+
+function updateInviteUI(){
+  const invited=Number(localStorage.getItem('dt_invited_count')||2);
+  const cash=Number(localStorage.getItem('dt_invite_cash')||20);
+  const fuel=Number(localStorage.getItem('dt_invite_fuel')||10);
+
+  const countEl=document.getElementById('inviteCount');
+  const cashEl=document.getElementById('inviteCash');
+  const fuelEl=document.getElementById('inviteFuel');
+  const textEl=document.getElementById('inviteProgressText');
+  const fillEl=document.getElementById('inviteProgressFill');
+
+  if(countEl) countEl.textContent=invited;
+  if(cashEl) cashEl.textContent='$'+cash;
+  if(fuelEl) fuelEl.textContent=fuel+'L (5L لكل صديق)';
+  if(textEl) textEl.textContent=Math.min(invited,5)+' من 5';
+  if(fillEl) fillEl.style.width=Math.min(100,(invited/5)*100)+'%';
+}
+
+function claimInviteRewards(){
+  const claimed=localStorage.getItem('dt_invite_rewards_claimed')==='1';
+  if(claimed){
+    showToast('تم استلام المكافآت الوهمية مسبقاً');
+    return;
+  }
+
+  const cash=Number(localStorage.getItem('dt_invite_cash')||20);
+  const fuel=Number(localStorage.getItem('dt_invite_fuel')||10);
+
+  state.balance+=cash;
+  state.fuel=Math.min(1000,state.fuel+fuel);
+  localStorage.setItem('dt_invite_rewards_claimed','1');
+
+  addHistory('مكافأة دعوة أصدقاء وهمية',cash);
+  addHistory('مكافأة وقود دعوات وهمية',0);
+  save();
+  render();
+  updateInviteUI();
+  showToast('تمت إضافة المكافآت الوهمية');
+}
+
+
+async function copyInvite2(){
+  const link=document.getElementById('inviteLink2').value;
+  try{
+    await navigator.clipboard.writeText(link);
+    showToast('تم نسخ رابط الدعوة الثاني');
+  }catch(e){
+    document.getElementById('inviteLink2').select();
+    document.execCommand('copy');
+    showToast('تم نسخ رابط الدعوة الثاني');
+  }
+}
+
+async function copyInvite(){
+  const link=document.getElementById('inviteLink')?.value || 'https://example.com/invite/DEMO100';
+  try{
+    await navigator.clipboard.writeText(link);
+    showToast('تم نسخ رابط الدعوة');
+  }catch(e){
+    const input=document.getElementById('inviteLink');
+    if(input){input.select();document.execCommand('copy');showToast('تم نسخ رابط الدعوة')}
+  }
+}
+async function shareInvite(){
+  const link=document.getElementById('inviteLink')?.value || 'https://example.com/invite/DEMO100';
+  if(navigator.share){
+    try{
+      await navigator.share({title:'دعوة للمحاكي التجريبي',text:'جرّب المحاكي واحصل على 100 USDT افتراضي',url:link});
+    }catch(e){}
+  }else{
+    copyInvite();
+  }
+}
+
+
+function restoreNearestStation(){
+  const saved=localStorage.getItem('dt_nearest_station');
+  if(!saved) return;
+  try{
+    nearestFuelStation=JSON.parse(saved);
+    document.getElementById('nearestStation').textContent=nearestFuelStation.name;
+    document.getElementById('stationAddress').textContent=nearestFuelStation.address;
+    document.getElementById('stationDistance').textContent=nearestFuelStation.distance.toFixed(1)+' كم';
+    document.getElementById('directionsBtn').disabled=false;
+  }catch(e){}
+}
+
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal()}));
+render();
+restoreNearestStation();
+if(state.name)showDashboard();
+</script>
+</body>
+</html>
