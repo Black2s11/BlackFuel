@@ -3399,7 +3399,7 @@ body::before{
   <div class="card">
     <button class="close" onclick="closeModal()">×</button>
     <h3>سحب الأرباح التجريبي</h3>
-    <p>اختر طريقة السحب. جميع العمليات داخل هذه النسخة وهمية ولا يتم إرسال أموال حقيقية.</p>
+    <p>اختر طريقة السحب. يتفعّل السحب الوهمي فقط عندما تصل أرباح الدعوات وحدها إلى <b style="color:var(--green)">$200</b>. أرباح الهدية اليومية والعجلة لا تدخل ضمن الشرط.</p>
 
     <div class="withdraw-grid" id="withdrawMethods">
       <button class="pay-method selected" data-method="زين كاش" onclick="selectMethod(this)">
@@ -3459,11 +3459,12 @@ body::before{
                pattern="[0-9]{9,14}" placeholder="مثال: 12345678901"
                oninput="handlePlatformIdInput(this,'withdrawPlatformStatus','withdrawConfirmBtn')">
       </label>
-      <small id="withdrawPlatformStatus" class="platform-id-status">أدخل آيدي المنصة حتى يتفعّل سحب الأرباح.</small>
+      <small id="withdrawPlatformStatus" class="platform-id-status">أدخل آيدي المنصة، ويجب أن تصل أرباح الدعوات إلى $200 على الأقل.</small>
     </div>
 
-    <div class="withdraw-note">
-      تنبيه: هذا نموذج عرض فقط. لا تدخل بيانات بطاقة حقيقية أو رمز سري أو رمز تحقق.
+    <div class="withdraw-note" id="withdrawInviteRequirement">
+      🔒 أرباح الدعوات الحالية: <b id="withdrawInviteCash">$20</b> — الحد الأدنى المطلوب: <b>$200</b>.<br>
+      الهدية اليومية وعجلة الحظ لا تُحتسب. هذا نموذج عرض وهمي فقط؛ لا تدخل بيانات حقيقية.
     </div>
 
     <button id="withdrawConfirmBtn" class="start withdraw-locked" onclick="confirmWithdraw()" disabled>تأكيد السحب الوهمي</button>
@@ -3698,7 +3699,9 @@ function validateMainPlatformId(){
     status.textContent=valid?'الأيدي صحيح وجاهز للتأكيد ✓':'الأيدي يجب أن يتكوّن من 9 إلى 14 رقم.';
     status.classList.toggle('valid',valid);
   }
-  if(button){
+  if(buttonId==='withdrawConfirmBtn'){
+    updateWithdrawEligibility();
+  }else if(button){
     button.disabled=!valid;
     button.classList.toggle('withdraw-locked',!valid);
   }
@@ -4127,7 +4130,9 @@ function syncPlatformIdFields(value){
         : 'الآيدي يجب أن يتكوّن من من 9 إلى 14 رقم.';
       status.classList.toggle('valid',valid);
     }
-    if(button){
+    if(buttonId==='withdrawConfirmBtn'){
+      updateWithdrawEligibility();
+    }else if(button){
       button.disabled=!valid;
       button.classList.toggle('withdraw-locked',!valid);
     }
@@ -4270,7 +4275,44 @@ function openDirections(){
 
 let selectedWithdrawMethod='زين كاش';
 
+const MIN_INVITE_WITHDRAW=200;
+
+function getInviteCash(){
+  return Number(localStorage.getItem('dt_invite_cash')||20);
+}
+
+function updateWithdrawEligibility(){
+  const inviteCash=getInviteCash();
+  const platformId=sanitizePlatformId(document.getElementById('withdrawPlatformId')?.value);
+  const idValid=isValidPlatformId(platformId);
+  const inviteEligible=inviteCash>=MIN_INVITE_WITHDRAW;
+  const button=document.getElementById('withdrawConfirmBtn');
+  const status=document.getElementById('withdrawPlatformStatus');
+  const cashEl=document.getElementById('withdrawInviteCash');
+
+  if(cashEl) cashEl.textContent='$'+inviteCash.toFixed(2).replace(/\.00$/,'');
+  if(status){
+    if(!inviteEligible){
+      status.textContent='السحب مقفول: أرباح الدعوات $'+inviteCash.toFixed(2).replace(/\.00$/,'')+' من أصل $200 مطلوبة.';
+      status.classList.remove('valid');
+    }else if(!idValid){
+      status.textContent='اكتمل شرط الدعوات. أدخل آيدي من 9 إلى 14 رقم لتفعيل السحب.';
+      status.classList.remove('valid');
+    }else{
+      status.textContent='تم استيفاء شرط الدعوات والتحقق من الآيدي — السحب الوهمي متاح.';
+      status.classList.add('valid');
+    }
+  }
+  if(button){
+    const enabled=inviteEligible && idValid;
+    button.disabled=!enabled;
+    button.classList.toggle('withdraw-locked',!enabled);
+  }
+  return inviteEligible;
+}
+
 function openWithdraw(){
+  updateWithdrawEligibility();
   document.getElementById('withdrawModal').classList.add('show');
 }
 
@@ -4281,6 +4323,13 @@ function selectMethod(btn){
 }
 
 function confirmWithdraw(){
+  const inviteCash=getInviteCash();
+  if(inviteCash<MIN_INVITE_WITHDRAW){
+    showToast('السحب يتطلب $200 من أرباح الدعوات فقط');
+    updateWithdrawEligibility();
+    return;
+  }
+
   const platformId=sanitizePlatformId(document.getElementById('withdrawPlatformId')?.value);
   if(!isValidPlatformId(platformId)){
     showToast('آيدي المنصة يجب أن يكون من 9 إلى 14 رقم');
@@ -4324,6 +4373,7 @@ function updateInviteUI(){
   if(fuelEl) fuelEl.textContent=fuel+'L (5L لكل صديق)';
   if(textEl) textEl.textContent=Math.min(invited,5)+' من 5';
   if(fillEl) fillEl.style.width=Math.min(100,(invited/5)*100)+'%';
+  updateWithdrawEligibility();
 }
 
 function claimInviteRewards(){
