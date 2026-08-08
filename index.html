@@ -2823,16 +2823,16 @@ body::before{
     </div>
 
     <div class="fuel-gauge">
-      <div class="gauge-circle" id="fuelGauge" style="--fuelPercent:70%">
+      <div class="gauge-circle" id="fuelGauge" style="--fuelPercent:0%">
         <div class="gauge-value">
-          <strong id="fuelLiters">1000</strong>
+          <strong id="fuelLiters">0.0</strong>
           <small>لتر عندك</small>
         </div>
       </div>
       <div class="fuel-stats">
         <div class="fuel-stat">
           <span>الوقود المجاني المتوفر</span>
-          <b id="availableFuel">1000 لتر</b>
+          <b id="availableFuel">0.0 لتر</b>
         </div>
         <div class="fuel-stat">
           <span>المستخدم</span>
@@ -3415,10 +3415,10 @@ body::before{
   <div class="card">
     <button class="close" onclick="closeModal()">×</button>
     <h3>البنزين السوبر المجاني</h3>
-    <p>هذا القسم  للعرض. اختر كمية الوقود التي تريد استخدامها من رصيدك الافتراضي.</p>
+    <p>اختر كمية الوقود ونقطة التعبئة، ثم قدّم الطلب ليتم التحقق من الرصيد والبيانات.</p>
 
     <div class="fuel-modal-stat">
-      <div><b id="modalFuelBalance">1000</b><small>رصيدك باللتر</small></div>
+      <div><b id="modalFuelBalance">0.0</b><small>رصيدك باللتر</small></div>
       <div><b>1000</b><small>المتوفر اليوم</small></div>
       <div><b>98</b><small>أوكتان سوبر</small></div>
     </div>
@@ -3453,10 +3453,10 @@ body::before{
     </div>
 
     <div class="withdraw-note">
-      لا يوجد حجز أو وقود حقيقي في هذه النسخة. الأرقام والنقاط المعروضة  فقط.
+      بعد تقديم الطلب، يتم التحقق من رصيد الوقود وآيدي الحساب وبيانات نقطة التعبئة قبل اعتماد الطلب.
     </div>
 
-    <button id="fuelRedeemBtn" class="start withdraw-locked" onclick="redeemFuel()" disabled>تأكيد استخدام الوقود </button>
+    <button id="fuelRedeemBtn" class="start withdraw-locked" onclick="redeemFuel()" disabled>تقديم طلب الوقود</button>
   </div>
 </div>
 
@@ -3628,7 +3628,8 @@ let state={
   hidden:false,
   history:JSON.parse(localStorage.getItem('dt_history')||'[]'),
   prices:{BTC:68240.40,ETH:3565.20,SOL:148.70},
-  fuel:Number(localStorage.getItem('dt_fuel')||1000),
+  fuel:Number(localStorage.getItem('dt_fuel')||0),
+  fuelUsed:Number(localStorage.getItem('dt_fuel_used')||0),
   action:'deposit'
 };
 
@@ -3637,6 +3638,7 @@ function save(){
   localStorage.setItem('dt_balance',state.balance.toFixed(2));
   localStorage.setItem('dt_history',JSON.stringify(state.history));
   localStorage.setItem('dt_fuel',state.fuel.toFixed(1));
+  localStorage.setItem('dt_fuel_used',state.fuelUsed.toFixed(1));
 }
 
 function animateScreenChange(fromId,toId){
@@ -3705,6 +3707,8 @@ function createAccount(){
   state.name=document.getElementById('nameInput').value.trim()||'متداول ';
   if(!localStorage.getItem('dt_created')){
     state.balance=100;
+    state.fuel=0;
+    state.fuelUsed=0;
     addHistory('هدية البداية ',100);
     localStorage.setItem('dt_created','1');
   }
@@ -4259,8 +4263,8 @@ function renderFuel(){
   if(liters) liters.textContent=state.fuel.toFixed(1);
   if(gauge) gauge.style.setProperty('--fuelPercent',percent+'%');
   if(modalBalance) modalBalance.textContent=state.fuel.toFixed(1);
-  if(available) available.textContent=maxFuel+' لتر';
-  if(used) used.textContent=(maxFuel-state.fuel).toFixed(1)+' لتر';
+  if(available) available.textContent=state.fuel.toFixed(1)+' لتر';
+  if(used) used.textContent=state.fuelUsed.toFixed(1)+' لتر';
 }
 
 function openFuel(){
@@ -4284,11 +4288,12 @@ function redeemFuel(){
   }
 
   state.fuel-=amount;
-  addHistory('استخدام '+amount+' لتر سوبر في '+station,0);
+  state.fuelUsed+=amount;
+  addHistory('طلب استخدام '+amount+' لتر سوبر في '+station,0);
   save();
   render();
   closeModal();
-  showToast('تم حجز الوقود  بنجاح');
+  showToast('تم تقديم طلب الوقود بنجاح');
 }
 
 const fuelStations = [
